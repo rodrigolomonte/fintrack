@@ -944,6 +944,8 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
             <div class="card">
               <div class="ct"><i class="ti ti-calendar-stats"></i> Meses cadastrados</div>
               <div id="plano-meses-lista"></div>
+              <button class="btn btn-sm" style="margin-top:10px" onclick="removerMesesPassados()"><i class="ti ti-trash"></i> Remover meses passados</button>
+              <div style="font-size:10px;color:var(--tx3);margin-top:6px">Use o ✕ para tirar um mês específico. Os valores digitados ficam guardados e voltam se você readicionar o mês.</div>
             </div>
           </div>
         </div>
@@ -965,6 +967,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
                 <th style="color:#93c5fd">Transf. Ana ✎</th>
                 <th style="color:#93c5fd">Parcelas ✎</th>
                 <th style="color:#93c5fd">Fixas cartão ✎</th>
+                <th style="color:#93c5fd">Livre ant. ✎</th>
                 <th>Fatura devida</th>
                 <th style="color:#93c5fd">Fixas pix ✎</th>
                 <th>Caixa disponível</th>
@@ -2416,13 +2419,40 @@ function renderMesesLista() {
   el.innerHTML = planoMeses.map(({mes,ano},i) => {
     const label = MESES_NOMES_PT[mes-1]+'/'+String(ano).slice(2);
     const fase = getFase(mes,ano);
-    const isFirst = planoMeses.length > 1 && i === planoMeses.length-1;
+    const isFirst = planoMeses.length > 1;
     return `<div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:0.5px solid var(--brd)">
       <span style="font-size:12px;flex:1;color:var(--tx)">${label}</span>
       <span class="fase-badge ${fase===1?'fase1-b':'fase2-b'}">F${fase}</span>
-      ${isFirst?`<button onclick="removerUltimoMes()" style="background:none;border:none;color:var(--tx3);cursor:pointer;font-size:13px;padding:2px 4px" title="Remover">✕</button>`:''}
+      ${isFirst?`<button onclick="removerMes(${i})" style="background:none;border:none;color:var(--tx3);cursor:pointer;font-size:13px;padding:2px 4px" title="Remover este mês da lista">✕</button>`:''}
     </div>`;
   }).join('');
+}
+
+function removerMes(i) {
+  if (planoMeses.length <= 1 || !planoMeses[i]) return;
+  const {mes,ano} = planoMeses[i];
+  const label = MESES_NOMES_PT[mes-1]+'/'+String(ano).slice(2);
+  if (!confirm('Remover '+label+' da lista do plano? Os demais meses continuam funcionando normalmente.')) return;
+  planoMeses.splice(i,1);
+  salvarPlanoLocal();
+  recalcPlano();
+  renderMesesLista();
+  try { salvarPlano(); } catch(e) {}
+  showNotif(label+' removido do plano');
+}
+
+function removerMesesPassados() {
+  const hoje = new Date(), m0 = hoje.getMonth()+1, a0 = hoje.getFullYear();
+  const futuros = planoMeses.filter(({mes,ano}) => ano > a0 || (ano===a0 && mes >= m0));
+  const qtd = planoMeses.length - futuros.length;
+  if (!qtd || !futuros.length) { showNotif('Nenhum mês passado para remover'); return; }
+  if (!confirm('Remover '+qtd+' mês(es) anterior(es) ao mês atual do plano? Os demais continuam normalmente.')) return;
+  planoMeses = futuros;
+  salvarPlanoLocal();
+  recalcPlano();
+  renderMesesLista();
+  try { salvarPlano(); } catch(e) {}
+  showNotif(qtd+' mês(es) passado(s) removido(s)');
 }
 
 function removerUltimoMes() {
@@ -2498,11 +2528,10 @@ function calcPlanoMes(m, params, mesAnterior) {
   // ── FATURA DEVIDA ──
   // Agosto: não tem mês anterior no plano, então sem Livre anterior
   // A partir de Setembro: Fatura = Parcelas + Fixas via Cartão + Livre do mês anterior
-  const livreAnt = mesAnterior ? mesAnterior.livre : 0;
-  const ehPrimeiroMes = !mesAnterior;
-  const faturaDevida = ehPrimeiroMes
-    ? parcelas + fixasCartao                          // Ago: sem Livre anterior
-    : parcelas + fixasCartao + Math.max(0, livreAnt); // Set em diante: + Livre do mês anterior
+  // Livre anterior: só entra quando o usuário informa (campo editável). Padrão = 0.
+  const livreSugerido = mesAnterior ? Math.max(0, mesAnterior.livre) : 0;
+  const livreAnt = r.livreAnt !== undefined ? r.livreAnt : 0;
+  const faturaDevida = parcelas + fixasCartao + livreAnt;
 
   // ── CAMPOS CALCULADOS ──
   const caixaDisp  = sal + transfAna - faturaDevida - fixasPix;
@@ -2513,7 +2542,7 @@ function calcPlanoMes(m, params, mesAnterior) {
 
   return {
     ...m, fase, sal, transfAna, parcelas, fixasCartao, fixasPix,
-    faturaDevida, livreAnt, caixaDisp, metaInv, pgbl, outrosInv,
+    faturaDevida, livreAnt, livreSugerido, caixaDisp, metaInv, pgbl, outrosInv,
     caixViagem, livre, pctPoupado, r
   };
 }
@@ -2577,6 +2606,7 @@ function renderPlanoTabela() {
       <td>${celEdit(row.label,'transf',      row.r.transf,      0)}</td>
       <td>${celEdit(row.label,'parcelas',    row.r.parcelas,    parcelasDoMes(row.label))}</td>
       <td>${celEdit(row.label,'fixasCartao', row.r.fixasCartao, params.fixasCartao)}</td>
+      <td>${celEdit(row.label,'livreAnt', row.r.livreAnt, row.livreSugerido)}${row.livreSugerido>0&&row.r.livreAnt===undefined?`<a href="#" style="font-size:9px;color:var(--gold);display:block;text-decoration:none" onclick="salvarCelula('${row.label}','livreAnt','${row.livreSugerido.toFixed(2)}');return false">usar ${fmt(row.livreSugerido)}</a>`:''}</td>
       <td style="color:var(--red);font-weight:600" title="${row.livreAnt>0?'Parcelas '+fmt(row.parcelas)+' + Fixas cartão '+fmt(row.fixasCartao)+' + Livre ant. '+fmt(row.livreAnt):'Parcelas '+fmt(row.parcelas)+' + Fixas cartão '+fmt(row.fixasCartao)}">${fmt(row.faturaDevida)}${row.livreAnt>0?'<span style="font-size:9px;color:var(--tx3);display:block">+livre ant.</span>':''}</td>
       <td>${celEdit(row.label,'fixasPix',    row.r.fixasPix,    params.fixasTotal-params.fixasCartao)}</td>
       <td style="color:${caixCor};font-weight:600">${fmt(row.caixaDisp)}</td>
@@ -2597,6 +2627,7 @@ function salvarCelula(label, campo, valor) {
   if (!isNaN(v) && valor !== '') planoReais[label][campo] = v;
   else delete planoReais[label][campo];
   salvarPlanoLocal();
+  if (campo==='livreAnt') renderPlanoTabela();
   if ($('plano-painel').style.display !== 'none') renderPlanoPainel();
 }
 
