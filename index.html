@@ -250,6 +250,60 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
 .mob-menu{display:none;position:fixed;top:12px;left:12px;z-index:200;background:var(--s1);border:0.5px solid var(--brd2);border-radius:8px;padding:8px;cursor:pointer;color:var(--tx);font-size:18px}
 .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99}
 .overlay.show{display:block}
+
+/* ── VISÃO ANUAL ── */
+.an-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.an-sel{width:auto;min-width:90px;font-weight:600}
+.an-badge{font-size:10px;font-weight:600;padding:3px 9px;border-radius:10px;white-space:nowrap;display:inline-block}
+.an-b-green{background:var(--greend);color:var(--green)}
+.an-b-gold{background:var(--goldd);color:var(--gold)}
+.an-b-red{background:var(--redd);color:var(--red)}
+.an-b-gray{background:var(--s2);color:var(--tx3)}
+.an-alert{background:var(--goldd);border:0.5px solid rgba(212,168,67,0.3);color:var(--gold);border-radius:8px;padding:9px 12px;font-size:12px;margin-bottom:12px;display:flex;gap:8px;align-items:center}
+.an-alert a{color:var(--gold);font-weight:600}
+.an-qs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.an-q{background:var(--s1);border:0.5px solid var(--brd);border-radius:8px;padding:9px 11px;font-size:11px;color:var(--tx3)}
+.an-q-atual{border-color:rgba(212,168,67,0.5);color:var(--gold)}
+.an-q-feito{color:var(--green);border-color:rgba(34,197,94,0.25)}
+.an-q-pendente{color:var(--red);border-color:rgba(239,68,68,0.3)}
+.an-goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.an-goal-top{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.an-ring{width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.an-ring>div{width:58px;height:58px;border-radius:50%;background:var(--s1);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700}
+.an-obj{font-size:13px;font-weight:600;line-height:1.35}
+.an-kr{margin-bottom:14px}
+.an-kr-h{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-bottom:6px}
+.an-kr-v{color:var(--tx2);white-space:nowrap}
+.an-bar{height:7px;background:var(--s2);border-radius:4px;position:relative}
+.an-bar>i{display:block;height:100%;border-radius:4px}
+.an-bar>b{position:absolute;top:-3px;width:2px;height:13px;background:var(--tx2);border-radius:1px}
+.an-sub{font-size:10px;font-weight:600;color:var(--tx3);letter-spacing:.7px;text-transform:uppercase;margin:16px 0 6px}
+.an-item{display:flex;gap:8px;align-items:flex-start;font-size:12px;padding:3px 0}
+.an-item i{font-size:15px;flex-shrink:0;margin-top:1px}
+.an-li{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:5px 0;border-bottom:0.5px solid var(--brd);align-items:center}
+.an-li em{font-style:normal;color:var(--tx3);font-size:11px;margin-left:4px}
+.an-li-t{border-bottom:none;font-weight:600}
+.an-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.an-sum div{background:var(--s2);border-radius:8px;padding:8px 10px}
+.an-sum span{display:block;font-size:10px;color:var(--tx3);margin-bottom:3px}
+.an-sum b{font-size:12px}
+.an-vazio{font-size:12px;color:var(--tx3);padding:6px 0}
+.an-sec{margin-bottom:14px;max-width:980px}
+.an-row{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.an-2col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.an-hint{font-size:11px;color:var(--tx3);margin-top:4px}
+.an-divide{height:0.5px;background:var(--brd);margin:16px 0}
+.an-x{background:none;border:none;color:var(--tx3);cursor:pointer;font-size:13px;padding:4px 6px;flex-shrink:0}
+.an-x:hover{color:var(--red)}
+.an-cb{width:16px;height:16px;accent-color:var(--gold);flex-shrink:0;cursor:pointer}
+.an-resbox{background:var(--s2);border-radius:8px;padding:10px 14px;margin-top:6px}
+.an-chips{display:flex;flex-wrap:wrap;gap:6px}
+.an-chip{background:var(--s2);border:0.5px solid var(--brd2);color:var(--tx2);border-radius:14px;padding:5px 11px;font-size:11px;cursor:pointer;font-family:var(--font)}
+.an-chip:hover{color:var(--gold);border-color:rgba(212,168,67,0.4)}
+.an-guia{font-size:12px;color:var(--tx2);display:grid;gap:6px}
+.an-guia b{color:var(--tx)}
+@media(max-width:1150px){.an-goals{grid-template-columns:1fr}}
+@media(max-width:700px){.an-qs{grid-template-columns:1fr 1fr}.an-2col{grid-template-columns:1fr}.an-sum{grid-template-columns:1fr}.an-row{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -273,7 +327,8 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
     <div class="nav-item" id="nav-carteira" onclick="go('carteira')"><i class="ti ti-briefcase"></i> Carteira</div>
     <div class="nav-item" id="nav-plano" onclick="go('plano')"><i class="ti ti-wallet"></i> Meu orçamento</div>
     <div class="nav-item" id="nav-lista" onclick="go('lista')"><i class="ti ti-shopping-bag"></i> Lista de compras</div>
-    <div class="nav-item" id="nav-anual" onclick="go('anual')"><i class="ti ti-trending-up"></i> Visão anual <span class="nav-badge">Em breve</span></div>
+    <div class="nav-item" id="nav-anual" onclick="go('anual')"><i class="ti ti-trending-up"></i> Visão anual <span class="nav-badge new">Novo</span></div>
+    <div class="nav-item" id="nav-anualplan" onclick="go('anualplan')"><i class="ti ti-target-arrow"></i> Planejar o ano</div>
     <div class="nav-sec">Conta</div>
     <div class="nav-item" id="nav-cfg" onclick="go('cfg')"><i class="ti ti-settings"></i> Configurações</div>
     <div class="sidebar-foot">
@@ -1050,12 +1105,14 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
 
     <!-- ======= ANUAL ======= -->
     <div class="page" id="page-anual">
-      <div class="ph"><h1>Visão anual — 2025</h1><p>Módulo em análise</p></div>
-      <div style="display:flex;align-items:center;justify-content:center;height:60vh;flex-direction:column;gap:14px;text-align:center">
-        <i class="ti ti-chart-area" style="font-size:52px;color:var(--tx3)"></i>
-        <div style="font-size:15px;font-weight:500">Em construção</div>
-        <div style="font-size:12px;color:var(--tx2);max-width:260px">Projeções anuais, patrimônio acumulado e metas de longo prazo. Em breve!</div>
-      </div>
+      <div class="ph"><h1>Visão anual</h1><p>Suas metas do ano em formato OKR — financeira, pessoal e lazer. Para editar, use “Planejar o ano”.</p></div>
+      <div id="an-painel"></div>
+    </div>
+
+    <!-- ======= PLANEJAR O ANO ======= -->
+    <div class="page" id="page-anualplan">
+      <div class="ph"><h1>Planejar o ano</h1><p>Defina as metas do ano, acompanhe a cada trimestre e faça o fechamento.</p></div>
+      <div id="an-plan"></div>
     </div>
 
     <!-- ======= CONFIG ======= -->
@@ -1174,7 +1231,7 @@ async function testarConexao() {
 // ─────────────────────────────────────────────
 //  NAVEGAÇÃO
 // ─────────────────────────────────────────────
-const pages = ['calc','mensal','hist','carteira','plano','lista','anual','cfg'];
+const pages = ['calc','mensal','hist','carteira','plano','lista','anual','anualplan','cfg'];
 function go(p) {
   pages.forEach(x => {
     const pg = document.getElementById('page-'+x);
@@ -1190,6 +1247,8 @@ function go(p) {
   if (p === 'carteira') { try { calcCarteira();      } catch(e){} }
   if (p === 'plano')    { try { renderPlanoPainel(); } catch(e){} }
   if (p === 'lista')    { try { renderListaCompras();} catch(e){} }
+  if (p === 'anual')     { try { renderAnualPainel(); } catch(e){ console.warn(e); } }
+  if (p === 'anualplan') { try { renderAnualPlan();   } catch(e){ console.warn(e); } }
   const sb = document.getElementById('sidebar');
   const ov = document.getElementById('overlay');
   if (sb) sb.classList.remove('open');
@@ -2947,6 +3006,650 @@ function renderListaCompras() {
 function lcSetFiltro(cat) { lcFiltroAtivo = cat; renderListaCompras(); }
 
 // ─────────────────────────────────────────────
+//  VISÃO ANUAL (OKR) + PLANEJAR O ANO
+// ─────────────────────────────────────────────
+const AN_KEY = 'fintrack_anual', AN_SEL = 'fintrack_anual_sel';
+const AN_MESES = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const AN_TRI   = ['jan–mar','abr–jun','jul–set','out–dez'];
+const AN_COR   = { green:'var(--green)', gold:'var(--gold)', red:'var(--red)', gray:'var(--tx3)' };
+const AN_IDEIAS = [
+  'Um fim de semana fora, só o casal',
+  'Jantar especial a cada trimestre (4 no ano)',
+  'Uma experiência nova (trilha, voo panorâmico, show)',
+  'Um dia livre por trimestre, só para mim',
+  'Reunir família e amigos: 1 encontro por trimestre',
+  'Participar de um evento esportivo (corrida, trilha, torneio)',
+  'Aprender um hobby novo (culinária, música, fotografia)',
+  'Uma semana de descanso de verdade, sem trabalho'
+];
+let anual = {};          // { "2027": {...}, "2028": {...} }
+let anSel = null;        // ano exibido
+let anSyncT = null;
+let anChart = null;
+
+const anEsc  = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const anNum  = v => { const n = parseFloat(v); return isNaN(n) ? 0 : n; };
+const anSoma = (arr, k) => (arr || []).reduce((s, i) => s + anNum(i[k]), 0);
+function anHojeISO() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function anDataBR(iso) { if (!iso) return ''; const p = String(iso).split('-'); return p.length === 3 ? p[2]+'/'+p[1]+'/'+p[0] : iso; }
+function anAnos() { return Object.keys(anual).map(Number).sort((a,b) => a-b); }
+function anY() { return anSel ? anual[anSel] : null; }
+
+// ── Modelo ──
+function anNovo(ano, base) {
+  const y = {
+    ano, nid: 1,
+    fin: { obj: 'Fechar o ano com reservas formadas e a vida financeira em dia', sal: 10800, pct: 30,
+           extras: [], obrig: [], viag: [], outras: [], atual: { inv: 0, obrig: 0, viag: 0 } },
+    pes: { obj: 'Evoluir como profissional e como pessoa', livrosMeta: 0, cursos: [], livros: [], outras: [] },
+    laz: { obj: 'Viver o ano com leveza e criar boas memórias', itens: [] },
+    rev: {},
+    fech: { fechado: false, data: '', aprend: '', nota: 0 }
+  };
+  if (base && base.fin) {
+    y.fin.sal = base.fin.sal; y.fin.pct = base.fin.pct; y.fin.obj = base.fin.obj;
+    y.pes.obj = base.pes.obj; y.pes.livrosMeta = base.pes.livrosMeta; y.laz.obj = base.laz.obj;
+    (base.fin.obrig || []).forEach(o => y.fin.obrig.push({ id: y.nid++, nome: o.nome, valor: o.valor, mes: o.mes }));
+  }
+  return y;
+}
+
+// ── Cálculos ──
+function anCalc(y) {
+  const f = y.fin, p = y.pes, l = y.laz;
+  const renda     = anNum(f.sal) * 13 + anSoma(f.extras, 'valor');
+  const metaInv   = renda * anNum(f.pct) / 100;
+  const metaObrig = anSoma(f.obrig, 'valor');
+  const metaViag  = anSoma(f.viag, 'valor');
+  const metaOutras = anSoma(f.outras, 'alvo');
+  const krsFin = [
+    { nome: 'Poupar ' + anNum(f.pct) + '% da renda do ano', alvo: metaInv,   atual: anNum(f.atual.inv) },
+    { nome: 'Reserva para obrigações de ' + (y.ano + 1),    alvo: metaObrig, atual: anNum(f.atual.obrig) },
+    { nome: 'Fundo de viagens',                               alvo: metaViag,  atual: anNum(f.atual.viag) }
+  ].concat((f.outras || []).map(o => ({ nome: o.nome || 'Meta financeira', alvo: anNum(o.alvo), atual: anNum(o.atual) })))
+   .filter(k => k.alvo > 0);
+  const alvoT  = krsFin.reduce((s,k) => s + k.alvo, 0);
+  const atualT = krsFin.reduce((s,k) => s + Math.min(k.atual, k.alvo), 0);
+  const pFin   = alvoT > 0 ? atualT / alvoT : 0;
+
+  const krsPes = [];
+  if (p.cursos.length) krsPes.push({ nome: 'Cursos concluídos', alvo: p.cursos.length, atual: p.cursos.filter(c => c.feito).length });
+  const lidos = p.livros.filter(b => b.feito).length;
+  if (anNum(p.livrosMeta) > 0) krsPes.push({ nome: 'Livros lidos', alvo: anNum(p.livrosMeta), atual: lidos });
+  p.outras.forEach(o => krsPes.push({ nome: o.nome || 'Meta pessoal', alvo: 1, atual: o.feito ? 1 : 0 }));
+  const pPes = krsPes.length ? krsPes.reduce((s,k) => s + Math.min(1, k.atual / k.alvo), 0) / krsPes.length : 0;
+
+  const lTot = l.itens.length, lOk = l.itens.filter(i => i.feito).length;
+  const pLaz = lTot ? lOk / lTot : 0;
+
+  const metas = [];
+  if (krsFin.length) metas.push(pFin);
+  if (krsPes.length) metas.push(pPes);
+  if (lTot) metas.push(pLaz);
+  const pGeral = metas.length ? metas.reduce((s,v) => s + v, 0) / metas.length : 0;
+
+  return { renda, metaInv, metaObrig, metaViag, metaOutras, krsFin, pFin, krsPes, pPes, lidos,
+           lTot, lOk, pLaz, pGeral, temFin: krsFin.length > 0, temPes: krsPes.length > 0, temLaz: lTot > 0 };
+}
+
+function anPace(ano) {
+  const h = new Date(), a = h.getFullYear();
+  if (ano < a) return 1;
+  if (ano > a) return 0;
+  return (h - new Date(a, 0, 1)) / (new Date(a + 1, 0, 1) - new Date(a, 0, 1));
+}
+
+function anStatus(y, pct, tem) {
+  if (!tem) return { txt: 'Sem metas', cls: 'gray' };
+  const a = new Date().getFullYear();
+  if (y.fech.fechado || y.ano < a) {
+    return pct >= 1 ? { txt: 'Concluída', cls: 'green' } : pct >= 0.7 ? { txt: 'Quase lá', cls: 'gold' } : { txt: 'Não atingida', cls: 'red' };
+  }
+  if (y.ano > a) return { txt: 'Planejada', cls: 'gray' };
+  const pace = anPace(y.ano);
+  if (pct >= 1) return { txt: 'Concluída', cls: 'green' };
+  if (pct >= pace - 0.05) return { txt: 'No ritmo', cls: 'green' };
+  if (pct >= pace - 0.2)  return { txt: 'Atenção', cls: 'gold' };
+  return { txt: 'Atrasada', cls: 'red' };
+}
+
+function anStatusAno(y) {
+  const a = new Date().getFullYear();
+  if (y.fech.fechado) return { txt: 'Ano fechado', cls: 'green' };
+  if (y.ano > a) return { txt: 'Planejando', cls: 'gray' };
+  if (y.ano === a) return { txt: 'Em andamento', cls: 'gold' };
+  return { txt: 'Aguardando fechamento', cls: 'red' };
+}
+
+function anTrimestres(y) {
+  const h = new Date(), a = h.getFullYear();
+  const qAtual = y.ano < a ? 5 : y.ano > a ? 0 : Math.floor(h.getMonth() / 3) + 1;
+  return [1,2,3,4].map(q => {
+    const r = y.rev[q];
+    const st = r ? 'feito' : (q < qAtual ? 'pendente' : q === qAtual ? 'atual' : 'futuro');
+    return { q, st, r, nome: AN_TRI[q-1] };
+  });
+}
+
+// ── Persistência (local + Sheets) ──
+function anEnsureSel() {
+  const anos = anAnos();
+  if (!anos.length) { anSel = null; return; }
+  if (!anSel || !anual[anSel]) {
+    const a = new Date().getFullYear();
+    anSel = anual[a] ? a : anos[anos.length - 1];
+  }
+}
+function anSalvarLocal() {
+  try { localStorage.setItem(AN_KEY, JSON.stringify(anual)); localStorage.setItem(AN_SEL, String(anSel || '')); } catch(e) {}
+}
+function anCarregarLocal() {
+  try {
+    const a = localStorage.getItem(AN_KEY);
+    if (a) anual = JSON.parse(a) || {};
+    const s = localStorage.getItem(AN_SEL);
+    if (s) anSel = parseInt(s) || null;
+  } catch(e) { anual = {}; }
+  anEnsureSel();
+}
+function anResumo() {
+  const cab = ['Ano','Situação','Renda prevista','Meta poupança','Reserva obrigações','Viagens','% Financeira','% Pessoal','% Lazer','Aprendizados'];
+  const linhas = anAnos().map(a => {
+    const y = anual[a], c = anCalc(y);
+    return [a, anStatusAno(y).txt, c.renda, c.metaInv, c.metaObrig, c.metaViag,
+            Math.round(c.pFin*100)+'%', Math.round(c.pPes*100)+'%', Math.round(c.pLaz*100)+'%', y.fech.aprend || ''];
+  });
+  return [cab].concat(linhas);
+}
+function anPersistir() { anSalvarLocal(); clearTimeout(anSyncT); anSyncT = setTimeout(anSyncAgora, 900); }
+async function anSyncAgora() {
+  if (!getScriptUrl()) return;
+  try {
+    setSyncStatus('Sincronizando…', 'wait');
+    await apiPost({ action: 'salvarAnual', data: { anos: anual, resumo: anResumo() } });
+    setSyncStatus('Salvo no Sheets ✓', 'ok');
+  } catch(e) { setSyncStatus('Erro no Sheets', 'err'); console.warn('Anual sync:', e.message); }
+}
+async function carregarAnualDoSheets() {
+  if (!getScriptUrl()) return;
+  try {
+    const res = await apiPost({ action: 'buscarAnual' });
+    if (res.dados && res.dados.anos && Object.keys(res.dados.anos).length) {
+      anual = res.dados.anos;
+      anEnsureSel();
+      anSalvarLocal();
+      anRenderVisivel();
+    }
+  } catch(e) { console.warn('Anual offline:', e.message); }
+}
+function anRenderVisivel() {
+  try { if ($('page-anual').style.display !== 'none') renderAnualPainel(); } catch(e) {}
+  try { if ($('page-anualplan').style.display !== 'none') renderAnualPlan(); } catch(e) {}
+}
+
+// ── Ações comuns ──
+function anSelecionar(v) { anSel = parseInt(v) || null; anSalvarLocal(); anRenderVisivel(); }
+
+function anCriarAno() {
+  const ano = parseInt($('an-novo-ano').value);
+  if (!ano || ano < 2000 || ano > 2100) { showNotif('Informe um ano válido', 'err'); return; }
+  if (anual[ano]) { showNotif('Esse ano já existe', 'err'); anSelecionar(ano); return; }
+  const copiar = $('an-novo-copiar') ? $('an-novo-copiar').checked : false;
+  const anteriores = anAnos().filter(a => a < ano);
+  const base = copiar && anteriores.length ? anual[anteriores[anteriores.length - 1]] : null;
+  anual[ano] = anNovo(ano, base);
+  anSel = ano;
+  anPersistir();
+  anRenderVisivel();
+  showNotif('Plano de ' + ano + ' criado ✓');
+}
+function anExcluirAno() {
+  const y = anY(); if (!y) return;
+  if (!confirm('Excluir o plano de ' + y.ano + ' por completo? Essa ação não pode ser desfeita.')) return;
+  delete anual[y.ano];
+  anSel = null; anEnsureSel();
+  anPersistir(); anRenderVisivel();
+}
+
+const AN_DEF = {
+  'fin.extras': () => ({ nome: '', valor: 0 }),
+  'fin.obrig':  () => ({ nome: '', valor: 0, mes: 0 }),
+  'fin.viag':   () => ({ nome: '', valor: 0 }),
+  'fin.outras': () => ({ nome: '', alvo: 0, atual: 0 }),
+  'pes.cursos': () => ({ nome: '', feito: false }),
+  'pes.livros': () => ({ nome: '', feito: false }),
+  'pes.outras': () => ({ nome: '', feito: false }),
+  'laz.itens':  () => ({ nome: '', feito: false })
+};
+function anAdd(sec, lista, nome) {
+  const y = anY(); if (!y) return;
+  const it = AN_DEF[sec + '.' + lista]();
+  it.id = y.nid++;
+  if (nome) it.nome = nome;
+  y[sec][lista].push(it);
+  anPersistir(); renderAnualPlan();
+  const e = $('an-nm-' + it.id); if (e && !nome) e.focus();
+}
+function anAddIdeia(i) { anAdd('laz', 'itens', AN_IDEIAS[i]); }
+function anDel(sec, lista, id) {
+  const y = anY(); if (!y) return;
+  y[sec][lista] = y[sec][lista].filter(i => i.id !== id);
+  anPersistir(); renderAnualPlan();
+}
+function anTog(sec, lista, id) {
+  const y = anY(); if (!y) return;
+  const it = y[sec][lista].find(i => i.id === id);
+  if (it) it.feito = !it.feito;
+  anPersistir(); anRefresh();
+}
+function anSetItem(sec, lista, id, campo, v, num) {
+  const y = anY(); if (!y) return;
+  const it = y[sec][lista].find(i => i.id === id);
+  if (!it) return;
+  it[campo] = num ? anNum(v) : v;
+  anPersistir(); anRefresh();
+}
+function anSet(sec, campo, v, num) {
+  const y = anY(); if (!y) return;
+  y[sec][campo] = num ? anNum(v) : v;
+  anPersistir(); anRefresh();
+}
+function anSetAtual(k, v) {
+  const y = anY(); if (!y) return;
+  y.fin.atual[k] = anNum(v);
+  anPersistir(); anRefresh();
+}
+function anSetFech(campo, v, num) {
+  const y = anY(); if (!y) return;
+  y.fech[campo] = num ? anNum(v) : v;
+  anPersistir();
+}
+function anFechar() {
+  const y = anY(); if (!y) return;
+  if (!confirm('Fechar o ano de ' + y.ano + '? O resultado fica registrado no painel (você pode reabrir depois).')) return;
+  y.fech.fechado = true; y.fech.data = anHojeISO();
+  anPersistir(); renderAnualPlan();
+  showNotif('Ano ' + y.ano + ' fechado ✓');
+}
+function anReabrir() {
+  const y = anY(); if (!y) return;
+  y.fech.fechado = false;
+  anPersistir(); renderAnualPlan();
+}
+function anRegistrarRev() {
+  const y = anY(); if (!y) return;
+  const q = parseInt($('an-rev-q').value);
+  const c = anCalc(y);
+  y.rev[q] = { data: anHojeISO(), nota: ($('an-rev-nota').value || '').trim(),
+               fin: { inv: anNum(y.fin.atual.inv), obrig: anNum(y.fin.atual.obrig), viag: anNum(y.fin.atual.viag) },
+               pFin: c.pFin, pPes: c.pPes, pLaz: c.pLaz };
+  anPersistir(); renderAnualPlan();
+  showNotif('Revisão do T' + q + ' registrada ✓');
+}
+function anDelRev(q) {
+  const y = anY(); if (!y) return;
+  if (!confirm('Remover a revisão do T' + q + '?')) return;
+  delete y.rev[q];
+  anPersistir(); renderAnualPlan();
+}
+
+// ── Blocos de HTML reutilizáveis ──
+function anBadge(st) { return `<span class="an-badge an-b-${st.cls}">${st.txt}</span>`; }
+
+function anBar(nome, rotulo, pct, st, pace) {
+  const w = Math.round(Math.min(1, pct) * 100);
+  const cor = AN_COR[st.cls];
+  const marca = pace > 0 && pace < 1 ? `<b style="left:${Math.round(pace*100)}%" title="Ritmo esperado para hoje"></b>` : '';
+  return `<div class="an-kr">
+    <div class="an-kr-h"><span>${anEsc(nome)}</span><span class="an-kr-v">${rotulo}</span></div>
+    <div class="an-bar"><i style="width:${w}%;background:${cor}"></i>${marca}</div>
+  </div>`;
+}
+
+function anChecks(arr) {
+  if (!arr.length) return '';
+  return arr.map(i => `<div class="an-item"><i class="ti ${i.feito ? 'ti-circle-check' : 'ti-circle'}" style="color:${i.feito ? 'var(--green)' : 'var(--tx3)'}"></i>
+    <span style="${i.feito ? 'color:var(--tx3);text-decoration:line-through' : ''}">${anEsc(i.nome || '(sem nome)')}</span></div>`).join('');
+}
+
+function anCard(icone, titulo, obj, pct, st, inner) {
+  const cor = AN_COR[st.cls];
+  return `<div class="card an-goal">
+    <div class="ct"><i class="ti ${icone}"></i> ${titulo}</div>
+    <div class="an-goal-top">
+      <div class="an-ring" style="background:conic-gradient(${cor} ${Math.round(Math.min(1,pct)*100)}%, var(--s2) 0)"><div>${Math.round(pct*100)}%</div></div>
+      <div style="min-width:0">
+        <div class="an-obj">${anEsc(obj)}</div>
+        <div style="margin-top:6px">${anBadge(st)}</div>
+      </div>
+    </div>
+    ${inner}
+  </div>`;
+}
+
+// ── PAINEL (visualizador) ──
+function renderAnualPainel() {
+  const el = $('an-painel'); if (!el) return;
+  anEnsureSel();
+  const anos = anAnos();
+  if (!anos.length) {
+    el.innerHTML = `<div class="card" style="text-align:center;padding:40px 20px">
+      <i class="ti ti-target-arrow" style="font-size:42px;color:var(--gold)"></i>
+      <div style="font-size:15px;font-weight:600;margin:12px 0 6px">Nenhum ano planejado ainda</div>
+      <div style="font-size:12px;color:var(--tx2);max-width:420px;margin:0 auto 16px">Defina suas metas do próximo ano em formato OKR (financeira, pessoal e lazer). Elas aparecerão aqui como um painel para você acompanhar o ano todo.</div>
+      <button class="btn btn-gold" onclick="go('anualplan')"><i class="ti ti-pencil"></i> Planejar o ano</button>
+    </div>`;
+    return;
+  }
+  const y = anual[anSel], c = anCalc(y);
+  const pace = anPace(y.ano);
+  const aberto = !y.fech.fechado && y.ano >= new Date().getFullYear();
+  const paceUsar = aberto && y.ano === new Date().getFullYear() ? pace : 0;
+  const stF = anStatus(y, c.pFin, c.temFin), stP = anStatus(y, c.pPes, c.temPes), stL = anStatus(y, c.pLaz, c.temLaz);
+  const temAlgo = c.temFin || c.temPes || c.temLaz;
+  const stG = anStatus(y, c.pGeral, temAlgo);
+  const tris = anTrimestres(y);
+  const pend = tris.filter(t => t.st === 'pendente' && !y.fech.fechado);
+
+  const opcoes = anos.slice().reverse().map(a => `<option value="${a}"${a === anSel ? ' selected' : ''}>${a}</option>`).join('');
+  let h = `<div class="an-top">
+    <select class="fi an-sel" onchange="anSelecionar(this.value)">${opcoes}</select>
+    ${anBadge(anStatusAno(y))}
+    <div style="font-size:12px;color:var(--tx2)">Progresso geral <b style="color:var(--tx)">${Math.round(c.pGeral*100)}%</b> ${temAlgo ? anBadge(stG) : ''}</div>
+    <div style="margin-left:auto"><button class="btn btn-ghost btn-sm" onclick="go('anualplan')"><i class="ti ti-pencil"></i> Planejar / atualizar</button></div>
+  </div>`;
+
+  if (pend.length) {
+    h += `<div class="an-alert"><i class="ti ti-alert-triangle"></i> ${pend.length === 1 ? 'A revisão do T' + pend[0].q + ' está pendente' : 'Revisões pendentes: ' + pend.map(t => 'T' + t.q).join(', ')} — registre em <a href="#" onclick="go('anualplan');return false">Planejar o ano</a>.</div>`;
+  }
+
+  h += `<div class="an-qs">` + tris.map(t => {
+    const rot = t.st === 'feito' ? '✓ Revisado em ' + anDataBR(t.r.data)
+              : t.st === 'atual' ? 'Trimestre atual'
+              : t.st === 'pendente' ? (y.fech.fechado ? 'Sem revisão' : 'Revisão pendente') : 'Futuro';
+    return `<div class="an-q an-q-${t.st}"><div style="font-weight:600;color:var(--tx);font-size:12px">T${t.q} <span style="font-weight:400;color:var(--tx3)">${t.nome}</span></div><div style="margin-top:3px">${rot}</div></div>`;
+  }).join('') + `</div>`;
+
+  // Financeira
+  let fin = '';
+  if (c.temFin) {
+    fin += `<div class="an-sum">
+      <div><span>Renda prevista</span><b>${fmt(c.renda)}</b></div>
+      <div><span>Poupar (${anNum(y.fin.pct)}%)</span><b>${fmt(c.metaInv)}</b></div>
+      <div><span>≈ por mês</span><b>${fmt(c.metaInv/12)}</b></div>
+    </div>`;
+    fin += c.krsFin.map(k => {
+      const p = k.alvo > 0 ? k.atual / k.alvo : 0;
+      return anBar(k.nome, fmtK(k.atual) + ' / ' + fmtK(k.alvo), p, anStatus(y, p, true), paceUsar);
+    }).join('');
+    if (y.fin.obrig.length) {
+      const ord = y.fin.obrig.slice().sort((a,b) => (a.mes||13) - (b.mes||13));
+      fin += `<div class="an-sub">Obrigações de ${y.ano+1} a reservar</div>` + ord.map(o =>
+        `<div class="an-li"><span>${anEsc(o.nome || '—')}${o.mes ? ` <em>${AN_MESES[o.mes-1]}</em>` : ''}</span><b>${fmt(anNum(o.valor))}</b></div>`).join('') +
+        `<div class="an-li an-li-t"><span>Total (≈ ${fmt(c.metaObrig/12)}/mês)</span><b>${fmt(c.metaObrig)}</b></div>`;
+    }
+    if (y.fin.viag.length) {
+      fin += `<div class="an-sub">Viagens planejadas</div>` + y.fin.viag.map(o =>
+        `<div class="an-li"><span>${anEsc(o.nome || '—')}</span><b>${fmt(anNum(o.valor))}</b></div>`).join('');
+    }
+    if (c.metaInv > 0) fin += `<div class="an-sub">Poupança acumulada: ritmo ideal × revisões</div><div style="position:relative;height:170px"><canvas id="an-chart"></canvas></div>`;
+  } else {
+    fin += `<div class="an-vazio">Defina salário, % de poupança e reservas em “Planejar o ano”.</div>`;
+  }
+
+  // Pessoal
+  let pes = '';
+  if (c.temPes) {
+    pes += c.krsPes.map(k => {
+      const p = Math.min(1, k.atual / k.alvo);
+      return k.alvo === 1 && !['Cursos concluídos','Livros lidos'].includes(k.nome) ? '' :
+        anBar(k.nome, k.atual + ' / ' + k.alvo, p, anStatus(y, p, true), paceUsar);
+    }).join('');
+    if (y.pes.cursos.length) pes += `<div class="an-sub">Cursos</div>` + anChecks(y.pes.cursos);
+    if (y.pes.livros.length) pes += `<div class="an-sub">Livros</div>` + anChecks(y.pes.livros);
+    if (y.pes.outras.length) pes += `<div class="an-sub">Outras metas</div>` + anChecks(y.pes.outras);
+  } else {
+    pes += `<div class="an-vazio">Adicione cursos, livros ou outras metas em “Planejar o ano”.</div>`;
+  }
+
+  // Lazer
+  let laz = '';
+  if (c.temLaz) {
+    laz += anBar('Experiências realizadas', c.lOk + ' / ' + c.lTot, c.pLaz, stL, paceUsar) + anChecks(y.laz.itens);
+  } else {
+    laz += `<div class="an-vazio">Liste experiências e momentos que quer viver em “Planejar o ano”.</div>`;
+  }
+
+  h += `<div class="an-goals">` +
+    anCard('ti-coin', 'Meta financeira', y.fin.obj, c.pFin, stF, fin) +
+    anCard('ti-book-2', 'Meta pessoal', y.pes.obj, c.pPes, stP, pes) +
+    anCard('ti-sun', 'Lazer e vida', y.laz.obj, c.pLaz, stL, laz) +
+  `</div>`;
+
+  if (y.fech.fechado) {
+    h += `<div class="card" style="margin-top:14px"><div class="ct"><i class="ti ti-flag-check"></i> Fechamento de ${y.ano} · ${anDataBR(y.fech.data)}</div>
+      <div style="font-size:12px;color:var(--tx2);margin-bottom:6px">Nota do ano: <b style="color:var(--tx)">${y.fech.nota ? y.fech.nota + '/5' : '—'}</b></div>
+      <div style="font-size:13px;white-space:pre-wrap;color:var(--tx)">${anEsc(y.fech.aprend) || '<span style="color:var(--tx3)">Sem aprendizados registrados.</span>'}</div></div>`;
+  }
+  const revs = tris.filter(t => t.r && t.r.nota);
+  if (revs.length) {
+    h += `<div class="card" style="margin-top:14px"><div class="ct"><i class="ti ti-notes"></i> Notas das revisões</div>` +
+      revs.map(t => `<div style="font-size:12px;margin-bottom:8px"><b>T${t.q}</b> <span style="color:var(--tx3)">· ${anDataBR(t.r.data)}</span><div style="color:var(--tx2);white-space:pre-wrap;margin-top:2px">${anEsc(t.r.nota)}</div></div>`).join('') + `</div>`;
+  }
+  el.innerHTML = h;
+  anDesenharChart(y, c);
+}
+
+function anDesenharChart(y, c) {
+  const cv = $('an-chart');
+  if (anChart) { try { anChart.destroy(); } catch(e) {} anChart = null; }
+  if (!cv || typeof Chart === 'undefined') return;
+  const ideal = [0, .25, .5, .75, 1].map(f => Math.round(c.metaInv * f));
+  const real = [0];
+  for (let q = 1; q <= 4; q++) real.push(y.rev[q] ? anNum(y.rev[q].fin.inv) : null);
+  const grid = 'rgba(255,255,255,0.05)', tick = '#5a6077';
+  anChart = new Chart(cv, {
+    type: 'line',
+    data: { labels: ['Início','T1','T2','T3','T4'], datasets: [
+      { label: 'Ritmo ideal', data: ideal, borderColor: '#5a6077', borderDash: [5,4], pointRadius: 0, tension: 0 },
+      { label: 'Realizado (revisões)', data: real, borderColor: '#d4a843', backgroundColor: 'rgba(212,168,67,0.12)', fill: true, spanGaps: false, tension: .25, pointRadius: 4 }
+    ]},
+    options: { responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { labels: { color: '#8b92a8', boxWidth: 10, font: { size: 10 } } } },
+      scales: { x: { grid: { color: grid }, ticks: { color: tick } },
+                y: { grid: { color: grid }, ticks: { color: tick, callback: v => 'R$ ' + (v/1000).toFixed(0) + 'k' } } } }
+  });
+}
+
+// ── PÁGINA PLANEJAR O ANO (alimentação, acompanhamento, fechamento) ──
+function anInput(tipo, val, ph, onch, extra) {
+  return `<input class="fi" type="${tipo}" ${tipo === 'number' ? 'step="0.01" inputmode="decimal"' : ''} value="${anEsc(val)}" placeholder="${anEsc(ph)}" onchange="${onch}" ${extra || ''}>`;
+}
+
+function anLista(sec, lista, y, campos, opts) {
+  opts = opts || {};
+  const rows = y[sec][lista].map(it => {
+    let h = '<div class="an-row">';
+    if (opts.check) h += `<input type="checkbox" class="an-cb" ${it.feito ? 'checked' : ''} onchange="anTog('${sec}','${lista}',${it.id})">`;
+    campos.forEach(cp => {
+      if (cp.tipo === 'mes') {
+        h += `<select class="fi" style="flex:0 0 104px" onchange="anSetItem('${sec}','${lista}',${it.id},'${cp.k}',this.value,true)"><option value="0"${!it.mes ? ' selected' : ''}>Vence em…</option>` +
+             AN_MESES.map((m,i) => `<option value="${i+1}"${it.mes == i+1 ? ' selected' : ''}>${m}</option>`).join('') + '</select>';
+      } else {
+        const num = cp.tipo === 'number';
+        const v = num && !it[cp.k] ? '' : it[cp.k];
+        h += `<input ${cp.k === 'nome' ? `id="an-nm-${it.id}"` : ''} class="fi" style="flex:${num ? '0 0 130px' : '1 1 160px'};min-width:0" type="${num ? 'number' : 'text'}" ${num ? 'step="0.01" inputmode="decimal"' : ''} value="${anEsc(v)}" placeholder="${anEsc(cp.ph)}" onchange="anSetItem('${sec}','${lista}',${it.id},'${cp.k}',this.value,${num})">`;
+      }
+    });
+    return h + `<button class="an-x" title="Remover" onclick="anDel('${sec}','${lista}',${it.id})">✕</button></div>`;
+  }).join('');
+  return rows + `<button class="btn btn-ghost btn-sm" style="margin-top:4px" onclick="anAdd('${sec}','${lista}')"><i class="ti ti-plus"></i> ${opts.add || 'Adicionar'}</button>`;
+}
+
+function anResFinHtml(y, c) {
+  const outras = c.metaOutras;
+  const total = c.metaInv + c.metaObrig + c.metaViag + outras;
+  const pctRenda = c.renda > 0 ? total / c.renda * 100 : 0;
+  const mg = (typeof metaGlobal !== 'undefined' && metaGlobal.pct) ? metaGlobal.pct : 35;
+  const L = (a, b, sub) => `<div class="an-li"><span>${a}${sub ? ` <em>${sub}</em>` : ''}</span><b>${b}</b></div>`;
+  return `<div class="an-resbox">
+    ${L('Renda anual prevista', fmt(c.renda), anNum(y.fin.sal) ? fmt(anNum(y.fin.sal)) + ' × 13' + (anSoma(y.fin.extras,'valor') ? ' + extras' : '') : '')}
+    ${L('Meta de poupança (' + anNum(y.fin.pct) + '%)', fmt(c.metaInv), '≈ ' + fmt(c.metaInv/12) + '/mês')}
+    ${L('Reserva de obrigações de ' + (y.ano+1), fmt(c.metaObrig), '≈ ' + fmt(c.metaObrig/12) + '/mês')}
+    ${L('Fundo de viagens', fmt(c.metaViag))}
+    ${outras > 0 ? L('Outras metas financeiras', fmt(outras)) : ''}
+    <div class="an-li an-li-t"><span>Total a guardar em ${y.ano}</span><b style="color:var(--gold)">${fmt(total)}</b></div>
+    <div style="font-size:11px;color:var(--tx3);margin-top:6px">Equivale a ${pctRenda.toFixed(0)}% da renda do ano (≈ ${fmt(total/12)}/mês).</div>
+    <div style="font-size:11px;color:var(--tx3);margin-top:4px">Para comparar: o ritmo mensal do Controle mensal (${mg}% do salário × 13) daria ${fmt(anNum(y.fin.sal) * 13 * mg / 100)} no ano.</div>
+  </div>`;
+}
+
+function anResFechHtml(y, c) {
+  const L = (n, p, st) => `<div class="an-li"><span>${n}</span><span style="display:flex;gap:8px;align-items:center"><b>${Math.round(p*100)}%</b>${anBadge(st)}</span></div>`;
+  return `<div class="an-resbox">
+    ${L('Meta financeira', c.pFin, anStatus(y, c.pFin, c.temFin))}
+    ${L('Meta pessoal', c.pPes, anStatus(y, c.pPes, c.temPes))}
+    ${L('Lazer e vida', c.pLaz, anStatus(y, c.pLaz, c.temLaz))}
+    <div class="an-li an-li-t"><span>Progresso geral</span><b>${Math.round(c.pGeral*100)}%</b></div>
+  </div>`;
+}
+
+function anRefresh() {
+  const y = anY(); if (!y) return;
+  const c = anCalc(y);
+  if ($('an-res-fin'))  $('an-res-fin').innerHTML  = anResFinHtml(y, c);
+  if ($('an-res-fech')) $('an-res-fech').innerHTML = anResFechHtml(y, c);
+}
+
+function renderAnualPlan() {
+  const el = $('an-plan'); if (!el) return;
+  const main = document.querySelector('.main');
+  const st0 = main ? main.scrollTop : 0;
+  anEnsureSel();
+  const anos = anAnos();
+  const hoje = new Date();
+  const sugerido = anos.length ? anos[anos.length - 1] + 1 : (hoje.getMonth() >= 9 ? hoje.getFullYear() + 1 : hoje.getFullYear());
+
+  const guia = `<div class="card" style="margin-bottom:14px">
+    <div class="ct"><i class="ti ti-info-circle"></i> Como usar</div>
+    <div class="an-guia">
+      <div><b>Dezembro</b> — crie o ano seguinte e preencha as seções 1 a 3 (metas).</div>
+      <div><b>A cada trimestre</b> — atualize os valores guardados e os itens concluídos, e registre a revisão (seção 4).</div>
+      <div><b>Fim do ano</b> — veja o resultado e feche o ano (seção 5). O painel “Visão anual” mostra tudo isso de forma visual.</div>
+    </div></div>`;
+
+  const novo = `<div class="card" style="margin-bottom:14px"><div class="ct"><i class="ti ti-calendar-plus"></i> Anos</div>
+    <div class="an-row" style="flex-wrap:wrap">
+      ${anos.length ? `<select class="fi an-sel" onchange="anSelecionar(this.value)">${anos.slice().reverse().map(a => `<option value="${a}"${a === anSel ? ' selected' : ''}>${a}</option>`).join('')}</select>` : ''}
+      <input id="an-novo-ano" class="fi" type="number" value="${sugerido}" style="width:90px">
+      <button class="btn btn-gold btn-sm" onclick="anCriarAno()"><i class="ti ti-plus"></i> Criar plano do ano</button>
+      ${anos.length ? `<label style="font-size:11px;color:var(--tx2);display:flex;gap:5px;align-items:center"><input id="an-novo-copiar" type="checkbox" checked> copiar base do último ano (salário, %, obrigações)</label>` : ''}
+      ${anos.length ? `<button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="anExcluirAno()"><i class="ti ti-trash"></i> Excluir este ano</button>` : ''}
+    </div></div>`;
+
+  if (!anos.length) { el.innerHTML = guia + novo; if (main) main.scrollTop = st0; return; }
+
+  const y = anual[anSel], c = anCalc(y);
+  const sf = anStatusAno(y);
+
+  // 1 · Financeira
+  const s1 = `<div class="card an-sec"><div class="ct"><i class="ti ti-coin"></i> 1 · Meta financeira de ${y.ano}</div>
+    <div class="fg"><label class="fl">Objetivo</label>${anInput('text', y.fin.obj, 'Ex.: fechar o ano com reservas formadas', "anSet('fin','obj',this.value,false)")}</div>
+    <div class="an-2col">
+      <div class="fg"><label class="fl">Salário líquido mensal (R$)</label>${anInput('number', y.fin.sal, '10800', "anSet('fin','sal',this.value,true)")}
+        <div class="an-hint">Renda anual = salário × 13 (12 meses + 13º)</div></div>
+      <div class="fg"><label class="fl">% da renda a poupar (obrigatório)</label>${anInput('number', y.fin.pct, '30', "anSet('fin','pct',this.value,true)")}</div>
+    </div>
+    <div class="fg"><label class="fl">Outras rendas previstas no ano (bônus, PLR, extras)</label>
+      ${anLista('fin','extras',y,[{k:'nome',ph:'Descrição'},{k:'valor',tipo:'number',ph:'Valor anual'}],{add:'Adicionar renda'})}</div>
+
+    <div class="an-divide"></div>
+    <div class="fg"><label class="fl">Reserva para despesas obrigatórias de ${y.ano+1} <span style="color:var(--tx3);font-weight:400">— fica fora dos ${anNum(y.fin.pct)}%</span></label>
+      <div class="an-hint" style="margin:-2px 0 8px">IPVA, seguro do carro, anuidade do CREA, saúde… O que vence em ${y.ano} você paga ao longo do ano (entra no Meu orçamento). Aqui entra o que precisa estar guardado até ${y.ano+1}.</div>
+      ${anLista('fin','obrig',y,[{k:'nome',ph:'Ex.: IPVA'},{k:'valor',tipo:'number',ph:'Valor'},{k:'mes',tipo:'mes'}],{add:'Adicionar obrigação'})}</div>
+
+    <div class="fg"><label class="fl">Viagens do ano (quanto guardar)</label>
+      ${anLista('fin','viag',y,[{k:'nome',ph:'Destino / viagem'},{k:'valor',tipo:'number',ph:'Valor'}],{add:'Adicionar viagem'})}</div>
+
+    <div class="fg"><label class="fl">Outras metas financeiras</label>
+      ${anLista('fin','outras',y,[{k:'nome',ph:'Ex.: reforma, troca de carro'},{k:'alvo',tipo:'number',ph:'Valor alvo'}],{add:'Adicionar meta'})}</div>
+    <div id="an-res-fin">${anResFinHtml(y, c)}</div>
+  </div>`;
+
+  // 2 · Pessoal
+  const s2 = `<div class="card an-sec"><div class="ct"><i class="ti ti-book-2"></i> 2 · Meta pessoal</div>
+    <div class="fg"><label class="fl">Objetivo</label>${anInput('text', y.pes.obj, 'Ex.: evoluir como líder', "anSet('pes','obj',this.value,false)")}</div>
+    <div class="fg"><label class="fl">Cursos / certificações do ano</label>
+      ${anLista('pes','cursos',y,[{k:'nome',ph:'Nome do curso'}],{check:true,add:'Adicionar curso'})}</div>
+    <div class="fg"><label class="fl">Livros</label>
+      <div class="an-row"><span style="font-size:12px;color:var(--tx2)">Meta de livros no ano:</span><input class="fi" type="number" style="width:90px" value="${y.pes.livrosMeta || ''}" placeholder="0" onchange="anSet('pes','livrosMeta',this.value,true)"></div>
+      <div class="an-hint" style="margin-bottom:8px">Liste os títulos e marque ao terminar de ler. A meta conta os marcados.</div>
+      ${anLista('pes','livros',y,[{k:'nome',ph:'Título do livro'}],{check:true,add:'Adicionar livro'})}</div>
+    <div class="fg"><label class="fl">Outras metas pessoais</label>
+      ${anLista('pes','outras',y,[{k:'nome',ph:'Ex.: curso de inglês avançado'}],{check:true,add:'Adicionar meta'})}</div>
+  </div>`;
+
+  // 3 · Lazer
+  const s3 = `<div class="card an-sec"><div class="ct"><i class="ti ti-sun"></i> 3 · Lazer e vida</div>
+    <div class="fg"><label class="fl">Objetivo</label>${anInput('text', y.laz.obj, 'Ex.: viver o ano com leveza', "anSet('laz','obj',this.value,false)")}</div>
+    <div class="an-hint" style="margin-bottom:8px">Dica: prefira itens concretos e verificáveis (“4 jantares especiais”) a intenções vagas (“aproveitar mais”). Entre 4 e 7 itens costuma funcionar bem.</div>
+    <div class="fg"><label class="fl">Experiências que quero viver</label>
+      ${anLista('laz','itens',y,[{k:'nome',ph:'Descrição'}],{check:true,add:'Adicionar item'})}</div>
+    <div class="fg"><label class="fl">Ideias (clique para adicionar)</label>
+      <div class="an-chips">${AN_IDEIAS.map((t,i) => `<button class="an-chip" onclick="anAddIdeia(${i})">+ ${anEsc(t)}</button>`).join('')}</div></div>
+  </div>`;
+
+  // 4 · Acompanhamento
+  const tris = anTrimestres(y);
+  const defQ = (tris.find(t => t.st === 'pendente') || tris.find(t => t.st === 'atual') || tris[0]).q;
+  const atuais = [
+    { lbl: 'Poupança do ano (' + anNum(y.fin.pct) + '%)', alvo: c.metaInv, val: y.fin.atual.inv, on: "anSetAtual('inv',this.value)" },
+    { lbl: 'Reserva de obrigações de ' + (y.ano+1), alvo: c.metaObrig, val: y.fin.atual.obrig, on: "anSetAtual('obrig',this.value)" },
+    { lbl: 'Fundo de viagens', alvo: c.metaViag, val: y.fin.atual.viag, on: "anSetAtual('viag',this.value)" }
+  ].filter(a => a.alvo > 0).map(a => `<div class="an-row"><span style="flex:1 1 200px;font-size:12px">${anEsc(a.lbl)} <em style="color:var(--tx3)">(meta ${fmt(a.alvo)})</em></span>
+      <input class="fi" type="number" step="0.01" style="flex:0 0 140px" value="${a.val || ''}" placeholder="0,00" onchange="${a.on}"></div>`).join('') +
+    y.fin.outras.filter(o => anNum(o.alvo) > 0).map(o => `<div class="an-row"><span style="flex:1 1 200px;font-size:12px">${anEsc(o.nome || 'Meta financeira')} <em style="color:var(--tx3)">(meta ${fmt(anNum(o.alvo))})</em></span>
+      <input class="fi" type="number" step="0.01" style="flex:0 0 140px" value="${o.atual || ''}" placeholder="0,00" onchange="anSetItem('fin','outras',${o.id},'atual',this.value,true)"></div>`).join('');
+
+  const revLista = tris.filter(t => t.r).map(t => `<div class="an-li"><span>T${t.q} · ${anDataBR(t.r.data)} <em>fin ${Math.round(t.r.pFin*100)}% · pessoal ${Math.round(t.r.pPes*100)}% · lazer ${Math.round(t.r.pLaz*100)}%</em></span>
+      <button class="an-x" title="Remover revisão" onclick="anDelRev(${t.q})">✕</button></div>`).join('');
+
+  const s4 = `<div class="card an-sec"><div class="ct"><i class="ti ti-chart-line"></i> 4 · Acompanhamento</div>
+    <div class="fg"><label class="fl">Quanto já guardei (acumulado do ano)</label>
+      ${atuais || '<div class="an-hint">Defina metas financeiras na seção 1 para acompanhar valores aqui.</div>'}
+      <div class="an-hint">Os itens concluídos (cursos, livros, lazer) você marca nas listas das seções 2 e 3.</div></div>
+    <div class="an-divide"></div>
+    <div class="fg"><label class="fl">Revisão trimestral</label>
+      <div class="an-row" style="flex-wrap:wrap">
+        <select id="an-rev-q" class="fi" style="flex:0 0 150px">${tris.map(t => `<option value="${t.q}"${t.q === defQ ? ' selected' : ''}>T${t.q} (${t.nome})${t.r ? ' ✓' : ''}</option>`).join('')}</select>
+      </div>
+      <textarea id="an-rev-nota" class="fi" rows="3" style="margin-top:6px;resize:vertical" placeholder="Como foi o trimestre? O que ajustar no próximo?"></textarea>
+      <button class="btn btn-gold btn-sm" style="margin-top:8px" onclick="anRegistrarRev()"><i class="ti ti-check"></i> Registrar revisão</button>
+      <div class="an-hint" style="margin-top:6px">Registrar grava uma “foto” dos valores e percentuais de hoje (alimenta o gráfico do painel). Registrar de novo o mesmo trimestre substitui a anterior.</div>
+      ${revLista ? `<div style="margin-top:10px">${revLista}</div>` : ''}
+    </div>
+  </div>`;
+
+  // 5 · Fechamento
+  const s5 = `<div class="card an-sec"><div class="ct"><i class="ti ti-flag-check"></i> 5 · Fechamento do ano ${anBadge(sf)}</div>
+    <div id="an-res-fech">${anResFechHtml(y, c)}</div>
+    <div class="fg" style="margin-top:12px"><label class="fl">Aprendizados do ano</label>
+      <textarea class="fi" rows="4" style="resize:vertical" placeholder="O que deu certo, o que não deu e o que levar para o próximo ano?" onchange="anSetFech('aprend',this.value,false)">${anEsc(y.fech.aprend)}</textarea></div>
+    <div class="fg"><label class="fl">Nota para o ano</label>
+      <select class="fi" style="width:120px" onchange="anSetFech('nota',this.value,true)"><option value="0">—</option>${[1,2,3,4,5].map(n => `<option value="${n}"${y.fech.nota === n ? ' selected' : ''}>${n} / 5</option>`).join('')}</select></div>
+    ${y.fech.fechado
+      ? `<div style="font-size:12px;color:var(--green);margin-bottom:8px">Ano fechado em ${anDataBR(y.fech.data)}.</div><button class="btn btn-ghost btn-sm" onclick="anReabrir()"><i class="ti ti-lock-open"></i> Reabrir ano</button>`
+      : `<button class="btn btn-gold btn-sm" onclick="anFechar()"><i class="ti ti-flag-check"></i> Fechar ${y.ano}</button>`}
+  </div>`;
+
+  el.innerHTML = guia + novo + s1 + s2 + s3 + s4 + s5;
+  if (main) main.scrollTop = st0;
+}
+
+// ─────────────────────────────────────────────
 //  INIT
 // ─────────────────────────────────────────────
 // Inicializar visibilidade — esconde todas, mostra só calc
@@ -2967,6 +3670,8 @@ try { carregarDoSheets();         } catch(e) { console.warn('carregarDoSheets:',
 try { carregarCarteiraDoSheets(); } catch(e) { console.warn('carregarCarteiraDoSheets:', e); }
 try { carregarPlanoDoSheets();    } catch(e) { console.warn('carregarPlanoDoSheets:', e); }
 try { carregarListaDoSheets();    } catch(e) { console.warn('carregarListaDoSheets:', e); }
+try { anCarregarLocal();          } catch(e) { console.warn('anCarregarLocal:', e); }
+try { carregarAnualDoSheets();    } catch(e) { console.warn('carregarAnualDoSheets:', e); }
 </script>
 </body>
 </html>
