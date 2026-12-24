@@ -3171,7 +3171,11 @@ async function anSyncAgora() {
     setSyncStatus('Sincronizando…', 'wait');
     await apiPost({ action: 'salvarAnual', data: { anos: anual, resumo: anResumo() } });
     setSyncStatus('Salvo no Sheets ✓', 'ok');
-  } catch(e) { setSyncStatus('Erro no Sheets', 'err'); console.warn('Anual sync:', e.message); }
+  } catch(e) {
+    setSyncStatus('Erro no Sheets', 'err');
+    console.warn('Anual sync:', e.message);
+    showNotif('Visão anual não sincronizou: ' + e.message, 'err');
+  }
 }
 async function carregarAnualDoSheets() {
   if (!getScriptUrl()) return;
