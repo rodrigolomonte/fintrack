@@ -1338,8 +1338,34 @@ function calcC() {
 //  CONTROLE MENSAL — fechamento real
 // ─────────────────────────────────────────────
 const MESES = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
-const ANO_ATUAL = 25, MES_ATUAL = new Date().getMonth(); // 0-indexed
+const HOJE_ANO = new Date().getFullYear(), MES_ATUAL = new Date().getMonth(); // mês 0-indexado
 let currentMes = MES_ATUAL;
+let currentAno = HOJE_ANO;
+
+// Meses lançados no início do uso foram gravados com ano "25" (na verdade eram 2026).
+// Aqui normalizamos: 25 -> 2026; outros anos de 2 dígitos -> 20xx.
+function normAno(a) {
+  a = parseInt(a) || 0;
+  if (a === 25) return 2026;
+  if (a > 0 && a < 100) return 2000 + a;
+  return a || HOJE_ANO;
+}
+const ano2 = a => String(a).slice(-2);
+const idxMesAno = (ano, m) => ano * 12 + m;
+function limiteMinimo() {
+  // mais antigo entre: janeiro do ano passado e o primeiro mês com dados
+  let min = idxMesAno(HOJE_ANO - 1, 0);
+  histData.forEach(d => { min = Math.min(min, idxMesAno(d.ano, d.mes)); });
+  return min;
+}
+// Chaves antigas de metas por mês ("Set/25") passam para "Set/26"
+function migrarOverridesAno() {
+  let mudou = false;
+  Object.keys(metasOverride).forEach(k => {
+    if (/\/25$/.test(k)) { metasOverride[k.slice(0, -2) + '26'] = metasOverride[k]; delete metasOverride[k]; mudou = true; }
+  });
+  if (mudou) salvarMetasSavingLocal();
+}
 let histData = [];
 
 // Estado do fechamento atual (listas dinâmicas)
@@ -1352,13 +1378,14 @@ let cartoesFec     = [     // cartões padrão + extras
 ];
 let itemNextId = 100;
 
-function mesLabel(m) { return MESES[m] + '/' + ANO_ATUAL; }
-function getMesData(m) { return histData.find(d => d.mes === m && d.ano === ANO_ATUAL) || null; }
+function mesLabel(m, ano) { return MESES[m] + '/' + ano2(ano || currentAno); }
+function getMesData(m, ano) { ano = ano || currentAno; return histData.find(d => d.mes === m && d.ano === ano) || null; }
 
 function navMes(dir) {
-  const novo = currentMes + dir;
-  if (novo < 0 || novo > MES_ATUAL) return;
-  currentMes = novo; loadMes(currentMes);
+  const novo = idxMesAno(currentAno, currentMes) + dir;
+  if (novo < limiteMinimo() || novo > idxMesAno(HOJE_ANO, MES_ATUAL)) return;
+  currentAno = Math.floor(novo / 12); currentMes = novo % 12;
+  loadMes(currentMes);
 }
 
 function loadMes(m) {
@@ -1366,12 +1393,12 @@ function loadMes(m) {
   $('month-label').textContent = label;
   $('nb-mes').textContent = MESES[m];
   $('chip-mes').textContent = label;
-  $('btn-prev').disabled = (m <= 0);
-  $('btn-next').disabled = (m >= MES_ATUAL);
+  $('btn-prev').disabled = (idxMesAno(currentAno, m) <= limiteMinimo());
+  $('btn-next').disabled = (idxMesAno(currentAno, m) >= idxMesAno(HOJE_ANO, MES_ATUAL));
 
   const d = getMesData(m);
   const isClosed = d && d.status === 'Fechado';
-  const isPast   = m < MES_ATUAL;
+  const isPast   = idxMesAno(currentAno, m) < idxMesAno(HOJE_ANO, MES_ATUAL);
 
   $('month-status').textContent = isClosed ? 'Fechado' : 'Em aberto';
   $('month-status').className = 'ms ' + (isClosed ? 'ms-fechado' : 'ms-aberto');
@@ -1632,7 +1659,7 @@ async function fecharMes() {
   const payload = {
     action: 'salvarMes',
     data: {
-      mes: currentMes, ano: ANO_ATUAL,
+      mes: currentMes, ano: currentAno,
       fe_sal: sal,
       fe_transf_rec: totTransfRec,
       fe_f1: cartoesFec[0]?.valor || 0,
@@ -1646,7 +1673,7 @@ async function fecharMes() {
     }
   };
 
-  const existIdx = histData.findIndex(d => d.mes===currentMes && d.ano===ANO_ATUAL);
+  const existIdx = histData.findIndex(d => d.mes===currentMes && d.ano===currentAno);
   const entry = { ...payload.data, status:'Fechado', e:totalEntrada, g:totalSaiu, s:saldoReal, meta:0, desvio:0 };
   if (existIdx>=0) histData[existIdx]=entry; else histData.push(entry);
   $('nb-hist').textContent = histData.filter(d=>d.status==='Fechado').length;
@@ -1680,7 +1707,7 @@ function setR(r) {
 function getClosedSlice() {
   return histData
     .filter(d => d.status === 'Fechado')
-    .sort((a,b) => a.mes - b.mes)
+    .sort((a,b) => idxMesAno(a.ano, a.mes) - idxMesAno(b.ano, b.mes))
     .slice(-hRange);
 }
 
@@ -1691,9 +1718,10 @@ function getClosedSlice() {
 let metaGlobal   = { pct: 35 };
 let metasOverride = {};
 
-function getMetaParaMes(mesIdx) {
-  const label = mesLabel(mesIdx);
-  const d = histData.find(d => d.mes === mesIdx && d.ano === ANO_ATUAL);
+function getMetaParaMes(mesIdx, ano) {
+  ano = ano || currentAno;
+  const label = mesLabel(mesIdx, ano);
+  const d = histData.find(d => d.mes === mesIdx && d.ano === ano);
   if (!d) return null;
 
   // Override específico para este mês tem prioridade
@@ -1792,7 +1820,7 @@ function initHCharts() {
   hCharts.meta  = new Chart($('ch-meta'),  { type:'bar',  data:{labels:[],datasets:[]}, options: JSON.parse(JSON.stringify(baseO)) });
 }
 
-function editFromHist(mesIdx) { currentMes = mesIdx; go('mensal'); loadMes(mesIdx); showTab('fec'); }
+function editFromHist(mesIdx, ano) { currentMes = mesIdx; currentAno = ano || currentAno; go('mensal'); loadMes(mesIdx); showTab('fec'); }
 
 function renderHist() {
   initHCharts();
@@ -1804,10 +1832,10 @@ function renderHist() {
     return;
   }
 
-  const labels = sl.map(d => MESES[d.mes] + '/' + d.ano);
+  const labels = sl.map(d => MESES[d.mes] + '/' + ano2(d.ano));
 
   // Para cada mês fechado, busca a meta do planejamento do mês anterior
-  const metas = sl.map(d => getMetaParaMes(d.mes));
+  const metas = sl.map(d => getMetaParaMes(d.mes, d.ano));
 
   // KPIs — apenas com meses que têm meta definida para calcular % de acerto
   const comMeta = sl.filter((d,i) => metas[i] !== null);
@@ -1884,8 +1912,8 @@ function renderHist() {
     const saldo    = d.e - d.g;
     const saldoCor = saldo >= 0 ? 'var(--green)' : 'var(--red)';
     const metaTxt  = temMeta ? fmt(meta) : '<span style="color:var(--tx3)">—</span>';
-    return `<tr class="clickable" onclick="editFromHist(${d.mes})">
-      <td style="color:var(--tx);font-weight:500">${MESES[d.mes]}/${d.ano} <i class="ti ti-pencil" style="font-size:11px;color:var(--tx3)"></i></td>
+    return `<tr class="clickable" onclick="editFromHist(${d.mes},${d.ano})">
+      <td style="color:var(--tx);font-weight:500">${MESES[d.mes]}/${ano2(d.ano)} <i class="ti ti-pencil" style="font-size:11px;color:var(--tx3)"></i></td>
       <td class="r" style="color:#3b82f6">${fmt(d.e)}</td>
       <td class="r" style="color:#ef4444">${fmt(d.g)}</td>
       <td class="r" style="color:#d4a843">${fmt(d.s)}</td>
@@ -1907,7 +1935,7 @@ async function carregarDoSheets() {
     const res = await apiPost({ action: 'buscarTodos' });
     histData = (res.dados || []).map(row => ({
       mes:          parseInt(row['Mês'])                         || 0,
-      ano:          parseInt(row['Ano'])                         || ANO_ATUAL,
+      ano:          normAno(row['Ano']),
       sal:          parseFloat(row['Salário'])                   || 0,
       ext:          parseFloat(row['Extras Previstos'])          || 0,
       fixas:        parseFloat(row['Despesas Fixas'])            || 0,
@@ -1931,6 +1959,10 @@ async function carregarDoSheets() {
       g: parseFloat(row['Total Saídas Real'])   || 0,
       s: parseFloat(row['Saldo Real'])          || 0,
     }));
+    // Remove duplicatas (mesmo mês/ano): mantém a última linha
+    const vistos = new Map();
+    histData.forEach(d => vistos.set(d.ano + '-' + d.mes, d));
+    histData = Array.from(vistos.values());
     $('nb-hist').textContent = histData.filter(d => d.status === 'Fechado').length;
     setSyncStatus('Conectado ao Sheets ✓', 'ok');
     loadMes(currentMes);
@@ -3750,6 +3782,7 @@ document.getElementById('nav-calc').classList.add('active');
 try { carregarConfigLocal();      } catch(e) { console.warn('carregarConfigLocal:', e); }
 try { carregarMetasLocal();       } catch(e) { console.warn('carregarMetasLocal:', e); }
 try { carregarMetasSavingLocal(); } catch(e) { console.warn('carregarMetasSavingLocal:', e); }
+try { migrarOverridesAno();       } catch(e) { console.warn('migrarOverridesAno:', e); }
 try { carregarPlanoLocal();       } catch(e) { console.warn('carregarPlanoLocal:', e); }
 try { lcCarregarLocal();          } catch(e) { console.warn('lcCarregarLocal:', e); }
 try { calcC();                    } catch(e) { console.warn('calcC:', e); }
