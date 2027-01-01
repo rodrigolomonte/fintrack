@@ -302,6 +302,27 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
 .an-chip:hover{color:var(--gold);border-color:rgba(212,168,67,0.4)}
 .an-guia{font-size:12px;color:var(--tx2);display:grid;gap:6px}
 .an-guia b{color:var(--tx)}
+.an-mens{background:var(--s2);border-radius:10px;padding:14px;margin:4px 0 16px}
+.an-mens-top{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:12px}
+.an-mens-l{font-size:10px;color:var(--tx3);letter-spacing:.7px;text-transform:uppercase;margin-bottom:3px}
+.an-mens-v{font-size:24px;font-weight:700;color:var(--gold);letter-spacing:-.5px}
+.an-stack{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;margin-bottom:12px}
+.an-stack i{display:block;height:100%;min-width:3px}
+.an-leg{display:flex;align-items:center;gap:8px;font-size:12px;padding:4px 0}
+.an-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.an-leg-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.an-leg-t{color:var(--tx3);font-size:11px;white-space:nowrap}
+.an-leg b{white-space:nowrap;min-width:96px;text-align:right}
+.an-leg small{font-weight:400;color:var(--tx3);font-size:10px}
+.an-falta{margin-top:10px;padding-top:10px;border-top:0.5px solid var(--brd);font-size:11px;color:var(--tx2)}
+.an-falta b{color:var(--gold)}
+.an-tri{border:0.5px solid var(--brd);border-radius:8px;padding:8px 10px;margin-bottom:8px}
+.an-tri-now{border-color:rgba(212,168,67,0.45)}
+.an-tri-h{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:600;color:var(--tx);margin-bottom:4px}
+.an-tipo{font-style:normal;font-size:9px;color:var(--tx3);background:var(--s2);border-radius:6px;padding:1px 6px;margin-left:6px;white-space:nowrap;align-self:center}
+.an-li b{white-space:nowrap}
+.an-li span em{display:inline}
+.an-li>span[style*="text-align:right"] em{display:block;margin:2px 0 0}
 @media(max-width:1150px){.an-goals{grid-template-columns:1fr}}
 @media(max-width:700px){.an-qs{grid-template-columns:1fr 1fr}.an-2col{grid-template-columns:1fr}.an-sum{grid-template-columns:1fr}.an-row{flex-wrap:wrap}}
 </style>
@@ -3066,9 +3087,9 @@ function anCalc(y) {
   const metaViag  = anSoma(f.viag, 'valor');
   const metaOutras = anSoma(f.outras, 'alvo');
   const krsFin = [
-    { nome: 'Poupar ' + anNum(f.pct) + '% da renda do ano', alvo: metaInv,   atual: anNum(f.atual.inv) },
-    { nome: 'Reserva para obrigações de ' + (y.ano + 1),    alvo: metaObrig, atual: anNum(f.atual.obrig) },
-    { nome: 'Fundo de viagens',                               alvo: metaViag,  atual: anNum(f.atual.viag) }
+    { nome: 'Poupar ' + anNum(f.pct) + '% da renda do ano', curto: 'Poupança ' + anNum(f.pct) + '%', alvo: metaInv,   atual: anNum(f.atual.inv) },
+    { nome: 'Reserva para obrigações de ' + (y.ano + 1), curto: 'Obrigações ' + (y.ano + 1), alvo: metaObrig, atual: anNum(f.atual.obrig) },
+    { nome: 'Fundo de viagens', curto: 'Viagens', alvo: metaViag,  atual: anNum(f.atual.viag) }
   ].concat((f.outras || []).map(o => ({ nome: o.nome || 'Meta financeira', alvo: anNum(o.alvo), atual: anNum(o.atual) })))
    .filter(k => k.alvo > 0);
   const alvoT  = krsFin.reduce((s,k) => s + k.alvo, 0);
@@ -3076,12 +3097,16 @@ function anCalc(y) {
   const pFin   = alvoT > 0 ? atualT / alvoT : 0;
 
   const krsPes = [];
-  if (p.cursos.length) krsPes.push({ nome: 'Cursos concluídos', alvo: p.cursos.length, atual: p.cursos.filter(c => c.feito).length });
+  const qA = anQAtual(y);
+  if (p.cursos.length) krsPes.push({ nome: 'Cursos concluídos', alvo: p.cursos.length, atual: p.cursos.filter(c => c.feito).length, barra: true, pace: anPaceItens(p.cursos, y) });
   const lidos = p.livros.filter(b => b.feito).length;
-  if (anNum(p.livrosMeta) > 0) krsPes.push({ nome: 'Livros lidos', alvo: anNum(p.livrosMeta), atual: lidos });
-  p.outras.forEach(o => krsPes.push({ nome: o.nome || 'Meta pessoal', alvo: 1, atual: o.feito ? 1 : 0 }));
+  if (anNum(p.livrosMeta) > 0) krsPes.push({ nome: 'Livros lidos', alvo: anNum(p.livrosMeta), atual: lidos, barra: true, pace: anPaceItens(p.livros, y) });
+  p.outras.forEach(o => krsPes.push({ nome: o.nome || 'Meta pessoal', alvo: 1, atual: o.feito ? 1 : 0, barra: false, pace: o.tri > 0 ? (o.tri <= qA ? 1 : 0) : null }));
   const pPes = krsPes.length ? krsPes.reduce((s,k) => s + Math.min(1, k.atual / k.alvo), 0) / krsPes.length : 0;
 
+  const lin = anPace(y.ano);
+  const paceP = krsPes.some(k => k.pace != null) ? krsPes.reduce((s,k) => s + (k.pace == null ? lin : k.pace), 0) / krsPes.length : null;
+  const paceL = anPaceItens(l.itens, y);
   const lTot = l.itens.length, lOk = l.itens.filter(i => i.feito).length;
   const pLaz = lTot ? lOk / lTot : 0;
 
@@ -3092,7 +3117,7 @@ function anCalc(y) {
   const pGeral = metas.length ? metas.reduce((s,v) => s + v, 0) / metas.length : 0;
 
   return { renda, metaInv, metaObrig, metaViag, metaOutras, krsFin, pFin, krsPes, pPes, lidos,
-           lTot, lOk, pLaz, pGeral, temFin: krsFin.length > 0, temPes: krsPes.length > 0, temLaz: lTot > 0 };
+           lTot, lOk, pLaz, pGeral, paceP, paceL, temFin: krsFin.length > 0, temPes: krsPes.length > 0, temLaz: lTot > 0 };
 }
 
 function anPace(ano) {
@@ -3102,14 +3127,14 @@ function anPace(ano) {
   return (h - new Date(a, 0, 1)) / (new Date(a + 1, 0, 1) - new Date(a, 0, 1));
 }
 
-function anStatus(y, pct, tem) {
+function anStatus(y, pct, tem, paceOv) {
   if (!tem) return { txt: 'Sem metas', cls: 'gray' };
   const a = new Date().getFullYear();
   if (y.fech.fechado || y.ano < a) {
     return pct >= 1 ? { txt: 'Concluída', cls: 'green' } : pct >= 0.7 ? { txt: 'Quase lá', cls: 'gold' } : { txt: 'Não atingida', cls: 'red' };
   }
   if (y.ano > a) return { txt: 'Planejada', cls: 'gray' };
-  const pace = anPace(y.ano);
+  const pace = paceOv != null ? paceOv : anPace(y.ano);
   if (pct >= 1) return { txt: 'Concluída', cls: 'green' };
   if (pct >= pace - 0.05) return { txt: 'No ritmo', cls: 'green' };
   if (pct >= pace - 0.2)  return { txt: 'Atenção', cls: 'gold' };
@@ -3223,10 +3248,10 @@ const AN_DEF = {
   'fin.obrig':  () => ({ nome: '', valor: 0, mes: 0 }),
   'fin.viag':   () => ({ nome: '', valor: 0 }),
   'fin.outras': () => ({ nome: '', alvo: 0, atual: 0 }),
-  'pes.cursos': () => ({ nome: '', feito: false }),
-  'pes.livros': () => ({ nome: '', feito: false }),
-  'pes.outras': () => ({ nome: '', feito: false }),
-  'laz.itens':  () => ({ nome: '', feito: false })
+  'pes.cursos': () => ({ nome: '', feito: false, tri: 0 }),
+  'pes.livros': () => ({ nome: '', feito: false, tri: 0 }),
+  'pes.outras': () => ({ nome: '', feito: false, tri: 0 }),
+  'laz.itens':  () => ({ nome: '', feito: false, tri: 0 })
 };
 function anAdd(sec, lista, nome) {
   const y = anY(); if (!y) return;
@@ -3335,6 +3360,61 @@ function anCard(icone, titulo, obj, pct, st, inner) {
 }
 
 // ── PAINEL (visualizador) ──
+const AN_PAL = ['var(--gold)','var(--blue)','var(--green)','#a78bfa','#f472b6','#2dd4bf','#fb923c'];
+
+function anQAtual(y) {
+  const h = new Date(), a = h.getFullYear();
+  return y.ano < a ? 5 : y.ano > a ? 0 : Math.floor(h.getMonth() / 3) + 1;
+}
+// fração dos itens que, pelo plano de trimestres, já deveria estar feita; null se nenhum item tem trimestre
+function anPaceItens(arr, y) {
+  if (!arr.length || !arr.some(i => i.tri > 0)) return null;
+  const q = anQAtual(y);
+  return arr.filter(i => i.tri > 0 && i.tri <= q).length / arr.length;
+}
+
+function anMensalHtml(y, c) {
+  const segs = c.krsFin.map((k, i) => Object.assign({}, k, { cor: AN_PAL[i % AN_PAL.length] }));
+  const total = segs.reduce((s, k) => s + k.alvo, 0);
+  if (!total) return '';
+  const hoje = new Date();
+  const emCurso = y.ano === hoje.getFullYear() && !y.fech.fechado;
+  const restM = Math.max(1, 12 - hoje.getMonth());
+  const falta = segs.reduce((s, k) => s + Math.max(0, k.alvo - k.atual), 0);
+  let h = `<div class="an-mens">
+    <div class="an-mens-top">
+      <div><div class="an-mens-l">Guardar por mês</div><div class="an-mens-v">${fmt(total/12)}</div></div>
+      <div style="text-align:right"><div class="an-mens-l">Total no ano</div><div style="font-size:13px;font-weight:600">${fmt(total)}</div></div>
+    </div>
+    <div class="an-stack">${segs.map(k => `<i style="width:${(k.alvo/total*100).toFixed(2)}%;background:${k.cor}" title="${anEsc(k.nome)}"></i>`).join('')}</div>`;
+  h += segs.map(k => `<div class="an-leg"><span class="an-dot" style="background:${k.cor}"></span><span class="an-leg-n">${anEsc(k.curto || k.nome)}</span><span class="an-leg-t">${fmt(k.alvo)}</span><b>${fmt(k.alvo/12)}<small>/mês</small></b></div>`).join('');
+  if (emCurso && falta > 0) h += `<div class="an-falta">Faltam ${fmt(falta)} para fechar tudo → ≈ <b>${fmt(falta/restM)}/mês</b> ${restM === 1 ? 'no mês restante' : 'nos ' + restM + ' meses restantes'}</div>`;
+  return h + '</div>';
+}
+
+function anPorTri(itens, y) {
+  if (!itens.length) return '';
+  if (!itens.some(i => i.tri > 0)) return anChecks(itens);
+  const q = anQAtual(y);
+  const aberto = !y.fech.fechado && y.ano >= new Date().getFullYear();
+  const grupos = [1,2,3,4,0].map(t => ({ t, its: itens.filter(i => (i.tri || 0) === t) })).filter(g => g.its.length);
+  return grupos.map(g => {
+    const ok = g.its.filter(i => i.feito).length;
+    const atrasado = aberto && g.t > 0 && g.t < q && ok < g.its.length;
+    const agora = aberto && g.t === q;
+    const tit = g.t ? `T${g.t} <span style="font-weight:400;color:var(--tx3)">${AN_TRI[g.t-1]}</span>` : 'Sem trimestre definido';
+    const badge = !g.t ? '' : ok === g.its.length ? '<span class="an-badge an-b-green">Completo</span>'
+                : atrasado ? '<span class="an-badge an-b-red">Atrasado</span>' : agora ? '<span class="an-badge an-b-gold">Agora</span>' : '';
+    return `<div class="an-tri${agora ? ' an-tri-now' : ''}">
+      <div class="an-tri-h"><span>${tit}</span><span style="display:flex;gap:6px;align-items:center;color:var(--tx3)">${badge}${ok}/${g.its.length}</span></div>` +
+      g.its.map(i => {
+        const late = aberto && i.tri > 0 && i.tri < q && !i.feito;
+        return `<div class="an-item"><i class="ti ${i.feito ? 'ti-circle-check' : 'ti-circle'}" style="color:${i.feito ? 'var(--green)' : late ? 'var(--red)' : 'var(--tx3)'}"></i>
+          <span style="${i.feito ? 'color:var(--tx3);text-decoration:line-through' : late ? 'color:var(--red)' : ''}">${anEsc(i.nome || '(sem nome)')}</span>${i.tipo ? `<em class="an-tipo">${i.tipo}</em>` : ''}</div>`;
+      }).join('') + `</div>`;
+  }).join('');
+}
+
 function renderAnualPainel() {
   const el = $('an-painel'); if (!el) return;
   anEnsureSel();
@@ -3350,9 +3430,9 @@ function renderAnualPainel() {
   }
   const y = anual[anSel], c = anCalc(y);
   const pace = anPace(y.ano);
-  const aberto = !y.fech.fechado && y.ano >= new Date().getFullYear();
-  const paceUsar = aberto && y.ano === new Date().getFullYear() ? pace : 0;
-  const stF = anStatus(y, c.pFin, c.temFin), stP = anStatus(y, c.pPes, c.temPes), stL = anStatus(y, c.pLaz, c.temLaz);
+  const emCurso = !y.fech.fechado && y.ano === new Date().getFullYear();
+  const paceUsar = emCurso ? pace : 0;
+  const stF = anStatus(y, c.pFin, c.temFin), stP = anStatus(y, c.pPes, c.temPes, c.paceP), stL = anStatus(y, c.pLaz, c.temLaz, c.paceL);
   const temAlgo = c.temFin || c.temPes || c.temLaz;
   const stG = anStatus(y, c.pGeral, temAlgo);
   const tris = anTrimestres(y);
@@ -3383,8 +3463,10 @@ function renderAnualPainel() {
     fin += `<div class="an-sum">
       <div><span>Renda prevista</span><b>${fmt(c.renda)}</b></div>
       <div><span>Poupar (${anNum(y.fin.pct)}%)</span><b>${fmt(c.metaInv)}</b></div>
-      <div><span>≈ por mês</span><b>${fmt(c.metaInv/12)}</b></div>
+      <div><span>≈ poupança/mês</span><b>${fmt(c.metaInv/12)}</b></div>
     </div>`;
+    fin += anMensalHtml(y, c);
+    fin += `<div class="an-sub">Progresso</div>`;
     fin += c.krsFin.map(k => {
       const p = k.alvo > 0 ? k.atual / k.alvo : 0;
       return anBar(k.nome, fmtK(k.atual) + ' / ' + fmtK(k.alvo), p, anStatus(y, p, true), paceUsar);
@@ -3392,12 +3474,12 @@ function renderAnualPainel() {
     if (y.fin.obrig.length) {
       const ord = y.fin.obrig.slice().sort((a,b) => (a.mes||13) - (b.mes||13));
       fin += `<div class="an-sub">Obrigações de ${y.ano+1} a reservar</div>` + ord.map(o =>
-        `<div class="an-li"><span>${anEsc(o.nome || '—')}${o.mes ? ` <em>${AN_MESES[o.mes-1]}</em>` : ''}</span><b>${fmt(anNum(o.valor))}</b></div>`).join('') +
-        `<div class="an-li an-li-t"><span>Total (≈ ${fmt(c.metaObrig/12)}/mês)</span><b>${fmt(c.metaObrig)}</b></div>`;
+        `<div class="an-li"><span>${anEsc(o.nome || '—')}${o.mes ? ` <em>${AN_MESES[o.mes-1]}</em>` : ''}</span><span style="text-align:right"><b>${fmt(anNum(o.valor))}</b><em>≈ ${fmt(anNum(o.valor)/12)}/mês</em></span></div>`).join('') +
+        `<div class="an-li an-li-t"><span>Total</span><span style="text-align:right"><b>${fmt(c.metaObrig)}</b><em>≈ ${fmt(c.metaObrig/12)}/mês</em></span></div>`;
     }
     if (y.fin.viag.length) {
       fin += `<div class="an-sub">Viagens planejadas</div>` + y.fin.viag.map(o =>
-        `<div class="an-li"><span>${anEsc(o.nome || '—')}</span><b>${fmt(anNum(o.valor))}</b></div>`).join('');
+        `<div class="an-li"><span>${anEsc(o.nome || '—')}</span><span style="text-align:right"><b>${fmt(anNum(o.valor))}</b><em>≈ ${fmt(anNum(o.valor)/12)}/mês</em></span></div>`).join('');
     }
     if (c.metaInv > 0) fin += `<div class="an-sub">Poupança acumulada: ritmo ideal × revisões</div><div style="position:relative;height:170px"><canvas id="an-chart"></canvas></div>`;
   } else {
@@ -3408,13 +3490,15 @@ function renderAnualPainel() {
   let pes = '';
   if (c.temPes) {
     pes += c.krsPes.map(k => {
+      if (!k.barra) return '';
       const p = Math.min(1, k.atual / k.alvo);
-      return k.alvo === 1 && !['Cursos concluídos','Livros lidos'].includes(k.nome) ? '' :
-        anBar(k.nome, k.atual + ' / ' + k.alvo, p, anStatus(y, p, true), paceUsar);
+      const pk = emCurso ? (k.pace != null ? k.pace : pace) : 0;
+      return anBar(k.nome, k.atual + ' / ' + k.alvo, p, anStatus(y, p, true, pk), pk);
     }).join('');
-    if (y.pes.cursos.length) pes += `<div class="an-sub">Cursos</div>` + anChecks(y.pes.cursos);
-    if (y.pes.livros.length) pes += `<div class="an-sub">Livros</div>` + anChecks(y.pes.livros);
-    if (y.pes.outras.length) pes += `<div class="an-sub">Outras metas</div>` + anChecks(y.pes.outras);
+    const itens = y.pes.cursos.map(i => Object.assign({}, i, { tipo: 'Curso' }))
+      .concat(y.pes.livros.map(i => Object.assign({}, i, { tipo: 'Livro' })))
+      .concat(y.pes.outras);
+    pes += `<div class="an-sub">${itens.some(i => i.tri > 0) ? 'Plano por trimestre' : 'Itens'}</div>` + anPorTri(itens, y);
   } else {
     pes += `<div class="an-vazio">Adicione cursos, livros ou outras metas em “Planejar o ano”.</div>`;
   }
@@ -3422,7 +3506,9 @@ function renderAnualPainel() {
   // Lazer
   let laz = '';
   if (c.temLaz) {
-    laz += anBar('Experiências realizadas', c.lOk + ' / ' + c.lTot, c.pLaz, stL, paceUsar) + anChecks(y.laz.itens);
+    const pkL = emCurso ? (c.paceL != null ? c.paceL : pace) : 0;
+    laz += anBar('Experiências realizadas', c.lOk + ' / ' + c.lTot, c.pLaz, stL, pkL) +
+      `<div class="an-sub">${y.laz.itens.some(i => i.tri > 0) ? 'Plano por trimestre' : 'Itens'}</div>` + anPorTri(y.laz.itens, y);
   } else {
     laz += `<div class="an-vazio">Liste experiências e momentos que quer viver em “Planejar o ano”.</div>`;
   }
@@ -3479,7 +3565,10 @@ function anLista(sec, lista, y, campos, opts) {
     let h = '<div class="an-row">';
     if (opts.check) h += `<input type="checkbox" class="an-cb" ${it.feito ? 'checked' : ''} onchange="anTog('${sec}','${lista}',${it.id})">`;
     campos.forEach(cp => {
-      if (cp.tipo === 'mes') {
+      if (cp.tipo === 'tri') {
+        h += `<select class="fi" style="flex:0 0 128px" onchange="anSetItem('${sec}','${lista}',${it.id},'tri',this.value,true)"><option value="0"${!it.tri ? ' selected' : ''}>Trimestre…</option>` +
+             [1,2,3,4].map(n => `<option value="${n}"${it.tri == n ? ' selected' : ''}>T${n} · ${AN_TRI[n-1]}</option>`).join('') + '</select>';
+      } else if (cp.tipo === 'mes') {
         h += `<select class="fi" style="flex:0 0 104px" onchange="anSetItem('${sec}','${lista}',${it.id},'${cp.k}',this.value,true)"><option value="0"${!it.mes ? ' selected' : ''}>Vence em…</option>` +
              AN_MESES.map((m,i) => `<option value="${i+1}"${it.mes == i+1 ? ' selected' : ''}>${m}</option>`).join('') + '</select>';
       } else {
@@ -3494,19 +3583,13 @@ function anLista(sec, lista, y, campos, opts) {
 }
 
 function anResFinHtml(y, c) {
-  const outras = c.metaOutras;
-  const total = c.metaInv + c.metaObrig + c.metaViag + outras;
+  const total = c.metaInv + c.metaObrig + c.metaViag + c.metaOutras;
   const pctRenda = c.renda > 0 ? total / c.renda * 100 : 0;
   const mg = (typeof metaGlobal !== 'undefined' && metaGlobal.pct) ? metaGlobal.pct : 35;
-  const L = (a, b, sub) => `<div class="an-li"><span>${a}${sub ? ` <em>${sub}</em>` : ''}</span><b>${b}</b></div>`;
   return `<div class="an-resbox">
-    ${L('Renda anual prevista', fmt(c.renda), anNum(y.fin.sal) ? fmt(anNum(y.fin.sal)) + ' × 13' + (anSoma(y.fin.extras,'valor') ? ' + extras' : '') : '')}
-    ${L('Meta de poupança (' + anNum(y.fin.pct) + '%)', fmt(c.metaInv), '≈ ' + fmt(c.metaInv/12) + '/mês')}
-    ${L('Reserva de obrigações de ' + (y.ano+1), fmt(c.metaObrig), '≈ ' + fmt(c.metaObrig/12) + '/mês')}
-    ${L('Fundo de viagens', fmt(c.metaViag))}
-    ${outras > 0 ? L('Outras metas financeiras', fmt(outras)) : ''}
-    <div class="an-li an-li-t"><span>Total a guardar em ${y.ano}</span><b style="color:var(--gold)">${fmt(total)}</b></div>
-    <div style="font-size:11px;color:var(--tx3);margin-top:6px">Equivale a ${pctRenda.toFixed(0)}% da renda do ano (≈ ${fmt(total/12)}/mês).</div>
+    <div class="an-li"><span>Renda anual prevista <em>${anNum(y.fin.sal) ? fmt(anNum(y.fin.sal)) + ' × 13' + (anSoma(y.fin.extras,'valor') ? ' + extras' : '') : ''}</em></span><b>${fmt(c.renda)}</b></div>
+    ${anMensalHtml(y, c) || '<div class="an-hint">Preencha % de poupança, obrigações, viagens ou outras metas para ver quanto guardar por mês.</div>'}
+    ${total > 0 ? `<div style="font-size:11px;color:var(--tx3);margin-top:8px">O total equivale a ${pctRenda.toFixed(0)}% da renda do ano.</div>` : ''}
     <div style="font-size:11px;color:var(--tx3);margin-top:4px">Para comparar: o ritmo mensal do Controle mensal (${mg}% do salário × 13) daria ${fmt(anNum(y.fin.sal) * 13 * mg / 100)} no ano.</div>
   </div>`;
 }
@@ -3515,8 +3598,8 @@ function anResFechHtml(y, c) {
   const L = (n, p, st) => `<div class="an-li"><span>${n}</span><span style="display:flex;gap:8px;align-items:center"><b>${Math.round(p*100)}%</b>${anBadge(st)}</span></div>`;
   return `<div class="an-resbox">
     ${L('Meta financeira', c.pFin, anStatus(y, c.pFin, c.temFin))}
-    ${L('Meta pessoal', c.pPes, anStatus(y, c.pPes, c.temPes))}
-    ${L('Lazer e vida', c.pLaz, anStatus(y, c.pLaz, c.temLaz))}
+    ${L('Meta pessoal', c.pPes, anStatus(y, c.pPes, c.temPes, c.paceP))}
+    ${L('Lazer e vida', c.pLaz, anStatus(y, c.pLaz, c.temLaz, c.paceL))}
     <div class="an-li an-li-t"><span>Progresso geral</span><b>${Math.round(c.pGeral*100)}%</b></div>
   </div>`;
 }
@@ -3586,22 +3669,23 @@ function renderAnualPlan() {
   // 2 · Pessoal
   const s2 = `<div class="card an-sec"><div class="ct"><i class="ti ti-book-2"></i> 2 · Meta pessoal</div>
     <div class="fg"><label class="fl">Objetivo</label>${anInput('text', y.pes.obj, 'Ex.: evoluir como líder', "anSet('pes','obj',this.value,false)")}</div>
+    <div class="an-hint" style="margin-bottom:10px">Escolha em qual trimestre pretende fazer cada item. O painel mostra o plano por trimestre e avisa o que ficou atrasado. Dá para mudar o trimestre a qualquer momento.</div>
     <div class="fg"><label class="fl">Cursos / certificações do ano</label>
-      ${anLista('pes','cursos',y,[{k:'nome',ph:'Nome do curso'}],{check:true,add:'Adicionar curso'})}</div>
+      ${anLista('pes','cursos',y,[{k:'nome',ph:'Nome do curso'},{k:'tri',tipo:'tri'}],{check:true,add:'Adicionar curso'})}</div>
     <div class="fg"><label class="fl">Livros</label>
       <div class="an-row"><span style="font-size:12px;color:var(--tx2)">Meta de livros no ano:</span><input class="fi" type="number" style="width:90px" value="${y.pes.livrosMeta || ''}" placeholder="0" onchange="anSet('pes','livrosMeta',this.value,true)"></div>
       <div class="an-hint" style="margin-bottom:8px">Liste os títulos e marque ao terminar de ler. A meta conta os marcados.</div>
-      ${anLista('pes','livros',y,[{k:'nome',ph:'Título do livro'}],{check:true,add:'Adicionar livro'})}</div>
+      ${anLista('pes','livros',y,[{k:'nome',ph:'Título do livro'},{k:'tri',tipo:'tri'}],{check:true,add:'Adicionar livro'})}</div>
     <div class="fg"><label class="fl">Outras metas pessoais</label>
-      ${anLista('pes','outras',y,[{k:'nome',ph:'Ex.: curso de inglês avançado'}],{check:true,add:'Adicionar meta'})}</div>
+      ${anLista('pes','outras',y,[{k:'nome',ph:'Ex.: pós-graduação concluída'},{k:'tri',tipo:'tri'}],{check:true,add:'Adicionar meta'})}</div>
   </div>`;
 
   // 3 · Lazer
   const s3 = `<div class="card an-sec"><div class="ct"><i class="ti ti-sun"></i> 3 · Lazer e vida</div>
     <div class="fg"><label class="fl">Objetivo</label>${anInput('text', y.laz.obj, 'Ex.: viver o ano com leveza', "anSet('laz','obj',this.value,false)")}</div>
-    <div class="an-hint" style="margin-bottom:8px">Dica: prefira itens concretos e verificáveis (“4 jantares especiais”) a intenções vagas (“aproveitar mais”). Entre 4 e 7 itens costuma funcionar bem.</div>
+    <div class="an-hint" style="margin-bottom:8px">Dica: prefira itens concretos e verificáveis (“4 jantares especiais”) a intenções vagas (“aproveitar mais”). Entre 4 e 7 itens costuma funcionar bem. Distribua nos trimestres para o ano não ficar concentrado.</div>
     <div class="fg"><label class="fl">Experiências que quero viver</label>
-      ${anLista('laz','itens',y,[{k:'nome',ph:'Descrição'}],{check:true,add:'Adicionar item'})}</div>
+      ${anLista('laz','itens',y,[{k:'nome',ph:'Descrição'},{k:'tri',tipo:'tri'}],{check:true,add:'Adicionar item'})}</div>
     <div class="fg"><label class="fl">Ideias (clique para adicionar)</label>
       <div class="an-chips">${AN_IDEIAS.map((t,i) => `<button class="an-chip" onclick="anAddIdeia(${i})">+ ${anEsc(t)}</button>`).join('')}</div></div>
   </div>`;
