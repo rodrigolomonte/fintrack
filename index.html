@@ -601,11 +601,10 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t
     <!-- ======= HISTÓRICO ======= -->
     <div class="page" id="page-hist">
       <div class="ph" style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px">
-        <div><h1>Histórico financeiro</h1><p>Evolução real mês a mês — clique em uma linha para editar</p></div>
+        <div><h1>Histórico financeiro</h1><p>Evolução real mês a mês do ano selecionado — clique em uma linha para editar</p></div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-          <button class="cb-btn" onclick="setR(3)" id="r3">3M</button>
-          <button class="cb-btn active" onclick="setR(6)" id="r6">6M</button>
-          <button class="cb-btn" onclick="setR(12)" id="r12">12M</button>
+          <span style="font-size:11px;color:var(--tx3)">Ano</span>
+          <select id="h-ano" class="fi" style="width:auto;min-width:90px;font-weight:600" onchange="setAnoHist(this.value)"></select>
         </div>
       </div>
 
@@ -1694,21 +1693,27 @@ async function fecharMes() {
 // ─────────────────────────────────────────────
 //  HISTÓRICO — gráficos e tabela
 // ─────────────────────────────────────────────
-let hRange = 6, hCharts = {};
+let hAno = null, hAnoManual = false, hCharts = {};
 
-function setR(r) {
-  hRange = r;
-  ['r3','r6','r12'].forEach(id => $(id).classList.remove('active'));
-  $('r'+r).classList.add('active');
-  renderHist();
+function setAnoHist(v) { hAno = parseInt(v); hAnoManual = true; renderHist(); }
+
+// Atualiza o seletor de ano; sem escolha manual, usa o ano atual (ou o mais recente com dados fechados)
+function hPrepararAnos() {
+  const fechados = histData.filter(d => d.status === 'Fechado');
+  const anos = Array.from(new Set(histData.map(d => d.ano).concat([HOJE_ANO]))).sort((a,b) => b - a);
+  if (!hAnoManual || !anos.includes(hAno)) {
+    const comDados = fechados.map(d => d.ano);
+    hAno = comDados.includes(HOJE_ANO) ? HOJE_ANO : (comDados.length ? Math.max.apply(null, comDados) : HOJE_ANO);
+  }
+  const sel = $('h-ano');
+  if (sel) sel.innerHTML = anos.map(a => `<option value="${a}"${a === hAno ? ' selected' : ''}>${a}</option>`).join('');
 }
 
-// Retorna meses fechados (reais) ordenados
+// Meses fechados (reais) do ano selecionado, em ordem
 function getClosedSlice() {
   return histData
-    .filter(d => d.status === 'Fechado')
-    .sort((a,b) => idxMesAno(a.ano, a.mes) - idxMesAno(b.ano, b.mes))
-    .slice(-hRange);
+    .filter(d => d.status === 'Fechado' && d.ano === hAno)
+    .sort((a,b) => a.mes - b.mes);
 }
 
 // Para um mês fechado M, a meta vem do planejamento de M-1
@@ -1824,18 +1829,23 @@ function editFromHist(mesIdx, ano) { currentMes = mesIdx; currentAno = ano || cu
 
 function renderHist() {
   initHCharts();
+  hPrepararAnos();
   const sl = getClosedSlice();
 
   if (sl.length === 0) {
-    $('kpi-row').innerHTML = '<div class="mt" style="grid-column:1/-1;text-align:center;color:var(--tx3);font-size:12px;padding:20px">Nenhum mês fechado ainda. Feche um mês no Controle Mensal para começar.</div>';
+    [hCharts.linha, hCharts.meta].forEach(ch => { if (ch) { ch.data.labels = []; ch.data.datasets = []; ch.update(); } });
+    $('kpi-row').innerHTML = '<div class="mt" style="grid-column:1/-1;text-align:center;color:var(--tx3);font-size:12px;padding:20px">Nenhum mês fechado em '+hAno+'. Feche um mês no Controle Mensal para começar.</div>';
     $('tbl-body').innerHTML = '';
     return;
   }
 
-  const labels = sl.map(d => MESES[d.mes] + '/' + ano2(d.ano));
+  // Gráficos mostram os 12 meses do ano; meses sem fechamento ficam em branco
+  const labels = MESES.slice();
+  const doMes  = m => sl.find(d => d.mes === m) || null;
 
   // Para cada mês fechado, busca a meta do planejamento do mês anterior
   const metas = sl.map(d => getMetaParaMes(d.mes, d.ano));
+  const metaMes = MESES.map((_, m) => { const d = doMes(m); return d ? getMetaParaMes(d.mes, d.ano) : undefined; });
 
   // KPIs — apenas com meses que têm meta definida para calcular % de acerto
   const comMeta = sl.filter((d,i) => metas[i] !== null);
@@ -1862,9 +1872,9 @@ function renderHist() {
   // Gráfico de linhas — receita, gastos, saving real
   hCharts.linha.data.labels   = labels;
   hCharts.linha.data.datasets = [
-    { label:'Receita real', data:sl.map(d=>d.e), borderColor:'#2a78d6', backgroundColor:'rgba(42,120,214,0.07)', borderWidth:2, pointRadius:4, pointBackgroundColor:'#2a78d6', pointBorderColor:'#0f1117', pointBorderWidth:2, tension:0.35, fill:true },
-    { label:'Gastos reais', data:sl.map(d=>d.g), borderColor:'#e34948', backgroundColor:'rgba(227,73,72,0.05)',  borderWidth:2, pointRadius:4, pointBackgroundColor:'#e34948', pointBorderColor:'#0f1117', pointBorderWidth:2, tension:0.35, fill:true },
-    { label:'Saving real',  data:sl.map(d=>d.s), borderColor:'#d4a843', backgroundColor:'rgba(212,168,67,0.05)', borderWidth:2, pointRadius:4, pointBackgroundColor:'#d4a843', pointBorderColor:'#0f1117', pointBorderWidth:2, tension:0.35, fill:true },
+    { label:'Receita real', data:MESES.map((_,m)=>doMes(m)?doMes(m).e:null), spanGaps:false, borderColor:'#2a78d6', backgroundColor:'rgba(42,120,214,0.07)', borderWidth:2, pointRadius:4, pointBackgroundColor:'#2a78d6', pointBorderColor:'#0f1117', pointBorderWidth:2, tension:0.35, fill:true },
+    { label:'Gastos reais', data:MESES.map((_,m)=>doMes(m)?doMes(m).g:null), spanGaps:false, borderColor:'#e34948', backgroundColor:'rgba(227,73,72,0.05)',  borderWidth:2, pointRadius:4, pointBackgroundColor:'#e34948', pointBorderColor:'#0f1117', pointBorderWidth:2, tension:0.35, fill:true },
+    { label:'Saving real',  data:MESES.map((_,m)=>doMes(m)?doMes(m).s:null), spanGaps:false, borderColor:'#d4a843', backgroundColor:'rgba(212,168,67,0.05)', borderWidth:2, pointRadius:4, pointBackgroundColor:'#d4a843', pointBorderColor:'#0f1117', pointBorderWidth:2, tension:0.35, fill:true },
   ];
   hCharts.linha.update();
 
@@ -1873,22 +1883,24 @@ function renderHist() {
   hCharts.meta.data.datasets = [
     {
       label: 'Saving real',
-      data: sl.map(d => d.s),
-      backgroundColor: sl.map((d,i) => {
-        if (metas[i] === null) return 'rgba(139,146,168,0.3)'; // sem meta: cinza
-        return d.s >= metas[i] ? 'rgba(34,197,94,0.75)' : 'rgba(239,68,68,0.75)';
+      data: MESES.map((_,m) => doMes(m) ? doMes(m).s : null),
+      backgroundColor: MESES.map((_,m) => {
+        const d = doMes(m); if (!d) return 'rgba(0,0,0,0)';
+        if (metaMes[m] === null) return 'rgba(139,146,168,0.3)'; // sem meta: cinza
+        return d.s >= metaMes[m] ? 'rgba(34,197,94,0.75)' : 'rgba(239,68,68,0.75)';
       }),
       borderRadius: 5,
       barThickness: 18,
     },
     {
       label: 'Meta planejada',
-      data: metas.map(m => m ?? 0),
+      data: metaMes.map(m => m === undefined ? null : (m ?? 0)),
+      spanGaps: false,
       type: 'line',
       borderColor: 'rgba(212,168,67,0.6)',
       borderDash: [5,4],
       borderWidth: 2,
-      pointRadius: metas.map(m => m !== null ? 4 : 0),
+      pointRadius: metaMes.map(m => (m !== undefined && m !== null) ? 4 : 0),
       pointBackgroundColor: 'rgba(212,168,67,0.8)',
       pointBorderColor: '#0f1117',
       pointBorderWidth: 2,
